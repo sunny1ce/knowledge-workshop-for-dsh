@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "知识点工坊 · 教学插件",
+    "en": "Knowledge Workshop"
+  },
+  "plugins": [
+    {
+      "name": "knowledge-workshop-dsh",
+      "title": {
+        "zh": "知识点工坊",
+        "en": "Knowledge Workshop"
+      },
+      "description": {
+        "zh": "为高校计算机课程制作可编辑课件，试讲、导出 PPTX，内含 15 分钟网络时延示例。",
+        "en": "Create editable lessons, rehearse and export PowerPoint slides."
+      },
+      "author": "sunny1ce",
+      "icon": "icon.svg",
+      "homepage": "https://github.com/sunny1ce/knowledge-workshop-for-dsh#readme",
+      "repository": {
+        "url": "https://github.com/sunny1ce/knowledge-workshop-for-dsh"
+      },
+      "versions": [
+        {
+          "version": "1.0.0-rc.2",
+          "publishTimestamp": 1797614419,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sunny1ce/knowledge-workshop-for-dsh",
+            "commit": "46361678858d5f257bf98af32a8e9c17259bd025",
+            "path": "package"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}
