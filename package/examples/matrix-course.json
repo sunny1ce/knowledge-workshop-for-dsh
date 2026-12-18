@@ -1,0 +1,9 @@
+{
+ "schemaVersion":1,"id":"matrix-teaching-course","title":"用矩阵组织运算与状态","audience":"网络空间安全学院本科生","prerequisites":"向量与二进制表示","durationMinutes":15,
+ "objectives":["按行列定位元素并解释标签含义","区分数据排布、数学变换和连接关系"],
+ "slides":[
+  {"id":"linear","title":"矩阵把线性关系写得清楚","kind":"content","minutes":5,"bullets":["该矩阵表达 x′ = x + y，y′ = y，是剪切变换"],"notes":"按输出行和输入列解释每个系数。将输入向量取为(1,0)和(0,1)，分别手算输出，再说明任意向量的线性组合。突出项是x对x′的系数，不代表已经执行运算。","visual":{"type":"matrix","rows":["x′","y′"],"columns":["x","y"],"cells":[["1","1"],["0","1"]],"highlights":[{"row":0,"column":0}]}},
+  {"id":"aes-state","title":"AES 初始状态按列放入字节","kind":"content","minutes":5,"bullets":["输入00、11、22、33先进入第0列，再填写下一列"],"notes":"示例输入为00112233445566778899aabbccddeeff。展示的是初始状态排布，字节按列填入。突出第1列，检查44、55、66、77的位置；这里尚未执行SubBytes、ShiftRows或MixColumns。","visual":{"type":"matrix","rows":["第0行","第1行","第2行","第3行"],"columns":["第0列","第1列","第2列","第3列"],"cells":[["00","44","88","cc"],["11","55","99","dd"],["22","66","aa","ee"],["33","77","bb","ff"]],"highlights":[{"row":0,"column":1},{"row":1,"column":1},{"row":2,"column":1},{"row":3,"column":1}]}},
+  {"id":"adjacency","title":"连接关系也能表示成矩阵","kind":"summary","minutes":5,"bullets":["1表示本图存在连接，0表示本图未定义连接；不代表安全策略"],"notes":"A、B通过R连接C的链路关系表示为对称邻接矩阵。这里只描述无向拓扑，不自动表示端到端可达、路由转发或访问授权。请学生逐行读出R的相邻对象，再对照矩阵的对称性。","visual":{"type":"matrix","rows":["A","B","R","C"],"columns":["A","B","R","C"],"cells":[["0","0","1","0"],["0","0","1","0"],["1","1","0","1"],["0","0","1","0"]],"highlights":[{"row":2,"column":0},{"row":2,"column":1},{"row":2,"column":3}]}}
+ ],"demos":[]
+}

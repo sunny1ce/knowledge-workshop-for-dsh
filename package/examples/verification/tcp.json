@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "offline": true,
+  "timeoutMs": 5000,
+  "tests": [
+    {
+      "name": "正常握手",
+      "demoId": "tcp-handshake",
+      "steps": [
+        { "action": "expectText", "target": { "selector": "#client-state" }, "equals": "CLOSED" },
+        { "action": "click", "target": { "role": "button", "name": "下一步" } },
+        { "action": "expectText", "target": { "selector": "#server-state" }, "equals": "SYN-RECEIVED" },
+        { "action": "click", "target": { "role": "button", "name": "下一步" } },
+        { "action": "expectText", "target": { "selector": "#client-state" }, "equals": "ESTABLISHED" },
+        { "action": "expectText", "target": { "selector": "#server-state" }, "equals": "SYN-RECEIVED" },
+        { "action": "click", "target": { "role": "button", "name": "下一步" } },
+        { "action": "expectText", "target": { "selector": "#server-state" }, "equals": "ESTABLISHED" }
+      ]
+    },
+    {
+      "name": "最终ACK丢失与恢复",
+      "demoId": "tcp-handshake",
+      "steps": [
+        { "action": "select", "target": { "selector": "#scenario" }, "value": "loss-ack" },
+        { "action": "fill", "target": { "selector": "#progress" }, "value": "3" },
+        { "action": "expectText", "target": { "selector": "#client-state" }, "equals": "ESTABLISHED" },
+        { "action": "expectText", "target": { "selector": "#server-state" }, "equals": "SYN-RECEIVED" },
+        { "action": "expectText", "target": { "selector": "#status" }, "contains": "丢失" },
+        { "action": "fill", "target": { "selector": "#progress" }, "value": "6" },
+        { "action": "expectText", "target": { "selector": "#server-state" }, "equals": "ESTABLISHED" },
+        { "action": "click", "target": { "role": "button", "name": "复位" } },
+        { "action": "expectValue", "target": { "selector": "#progress" }, "equals": "0" }
+      ]
+    }
+  ]
+}

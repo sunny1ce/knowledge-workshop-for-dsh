@@ -1,0 +1,32 @@
+.course-slide.has-modules {padding:22px 28px}
+.has-modules h1{font-size:clamp(24px,3vw,36px);margin-bottom:12px}
+.has-modules ul{font-size:18px;line-height:1.45}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:16px}
+.module-grid:has(.slot-main):has(.slot-aside){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.module-card{padding:16px;background:white;border:1px solid #cbdaf1;border-radius:16px;color:#152f51;display:flex;flex-direction:column;gap:10px;font:16px/1.6 system-ui;min-width:0;overflow-wrap:anywhere}
+.module-card header,.module-card footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:0;border:0;color:#24467c;font-size:16px}
+.module-card strong,.module-card footer span{flex:1;min-width:90px}
+.module-card button,.module-card select{background:#edf4ff;color:#16479c;border:0;border-radius:8px;padding:8px 12px;font:inherit;max-width:100%;margin:2px;white-space:normal}
+.module-card button:hover{background:#d8ecff}
+.module-card select{width:100%;margin:0 0 8px}
+.module-card iframe{display:block;width:100%;height:220px;border:0}
+.module-card img{max-width:100%;max-height:170px}
+.module-card .module-hint{background:#fff6df;padding:10px;border-radius:8px}
+.module-card .module-guide{margin-top:auto}
+.slot-main{order:0}.slot-aside{order:1}.slot-footer{order:2;grid-column:1/-1}
+@media(max-width:760px){.module-grid:has(.slot-main):has(.slot-aside){grid-template-columns:1fr}.course-slide.has-modules,.module-card{padding:12px}}
+@media(min-width:961px){
+ .module-grid.positioned{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:repeat(12,minmax(28px,auto));gap:8px}
+ .module-grid.positioned .module-card{padding:12px}
+}
+@media(max-width:960px){
+ .module-grid.positioned .module-card{grid-area:auto!important}
+ .module-grid.positioned{grid-template-columns:minmax(0,1fr)!important}
+}
+
+.module-card button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;font-weight:700}
+.module-card button[aria-pressed=true]::before{content:'✓ ';font-weight:bold}
+
+.module-card.awaiting-answer > *{display:none!important}
+.module-card.awaiting-answer::before{content:"请先独立作答，答对后可继续操作实验。";margin:auto;padding:24px;text-align:center;color:#37547b}
+.module-card button[hidden]{display:none}

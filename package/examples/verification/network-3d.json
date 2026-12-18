@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "offline": true,
+  "timeoutMs": 10000,
+  "tests": [{
+    "name": "三维场景与策略对照",
+    "demoId": "network-3d",
+    "steps": [
+      { "action": "expectText", "target": { "selector": "#renderer-status" }, "contains": "WebGL" },
+      { "action": "expectCanvas", "target": { "selector": "#scene canvas" }, "kind": "webgl2" },
+      { "action": "select", "target": { "selector": "#scenario" }, "value": "web-db" },
+      { "action": "fill", "target": { "selector": "#progress" }, "value": "2" },
+      { "action": "expectText", "target": { "selector": "#rule-result" }, "contains": "默认拒绝" },
+      { "action": "check", "target": { "selector": "#allow-database" }, "equals": true },
+      { "action": "expectValue", "target": { "selector": "#progress" }, "equals": "0" },
+      { "action": "fill", "target": { "selector": "#progress" }, "value": "3" },
+      { "action": "expectText", "target": { "selector": "#event-text" }, "contains": "到达目标" },
+      { "action": "select", "target": { "selector": "#scenario" }, "value": "office-db" },
+      { "action": "fill", "target": { "selector": "#progress" }, "value": "2" },
+      { "action": "expectText", "target": { "selector": "#rule-result" }, "contains": "默认拒绝" },
+      { "action": "click", "target": { "role": "button", "name": "二维视图" } },
+      { "action": "expectText", "target": { "selector": "#renderer-status" }, "contains": "二维" },
+      { "action": "expectCanvas", "target": { "selector": "#scene canvas" }, "kind": "2d" }
+    ]
+  }]
+}

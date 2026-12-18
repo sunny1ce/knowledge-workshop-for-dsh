@@ -1,0 +1,12 @@
+{
+  "schemaVersion":1,"id":"network-visual-course","title":"一份数据如何到达另一台主机","audience":"网络空间安全学院本科生","prerequisites":"二进制与基础网络分层","durationMinutes":30,
+  "objectives":["区分同层逻辑通信与实际传递路径","解释寻址、封装与逐跳转发","通过时序和代码核对网络行为"],
+  "slides":[
+    {"id":"concept","title":"网络层通信建立在三个概念上","kind":"content","minutes":5,"bullets":["同层通信是逻辑关系，实际传递需要各层协作"],"notes":"先让学生区分逻辑通信和物理路径，再依次说明地址、分组、路由。","visual":{"type":"concept","items":[{"label":"地址","detail":"目的 IP 标识网络层目标"},{"label":"分组","detail":"首部携带转发需要的信息"},{"label":"路由","detail":"每一跳选择下一跳出口"}]}},
+    {"id":"comparison","title":"同一子网与跨子网的区别","kind":"content","minutes":5,"bullets":["先判断目的地址是否属于本地子网"],"notes":"保持发送者与目标不变，只改变掩码或目标地址。请学生预测数据首先交给谁。","visual":{"type":"comparison","items":[{"label":"同一子网","detail":"解析目标主机的链路层地址，直接交付"},{"label":"不同子网","detail":"解析网关的链路层地址，交给路由器转发"}]}},
+    {"id":"process","title":"一次跨子网发送经历哪些步骤","kind":"content","minutes":5,"bullets":["IP 目标保持，链路层封装随链路更新"],"notes":"从主机A发送的第一跳开始，逐步追踪封装、交付网关和转发。强调这里只讨论基本 IP 转发，暂不引入 NAT。","visual":{"type":"process","items":[{"label":"查找路由","detail":"确定出口与下一跳"},{"label":"解析地址","detail":"获取下一跳链路层地址"},{"label":"链路交付","detail":"把帧发送到下一跳"},{"label":"逐跳转发","detail":"路由器重复查表并重新封装"}]}},
+    {"id":"sequence","title":"同层逻辑通信与实际路径同时存在","kind":"content","minutes":5,"bullets":["消息方向必须对应真实的发送者和接收者"],"notes":"这里用简化时序展示双向通信，不代表协议只需要这三个消息。说明传输层可靠性需另行分析。","visual":{"type":"sequence","items":[{"label":"发送分组","detail":"先送到默认网关","from":"主机 A","to":"路由器"},{"label":"转发分组","detail":"送入目标所在链路","from":"路由器","to":"主机 B"},{"label":"返回响应","detail":"响应沿其可达路由返回","from":"主机 B","to":"主机 A"}]}},
+    {"id":"derivation","title":"子网判断是一个可核对的计算","kind":"content","minutes":5,"bullets":["比较网络号时必须使用同一掩码"],"notes":"以 /24 为例，把地址与掩码逐位相与。再选一个不同网络号的地址作为反例。","visual":{"type":"derivation","items":[{"label":"192.168.1.10 AND 255.255.255.0","detail":"对发送者地址应用掩码"},{"label":"网络号 = 192.168.1.0","detail":"得到发送者所属网络"},{"label":"比较目标网络号","detail":"相同则本地交付，不同则查找下一跳"}]}},
+    {"id":"code","title":"用伪代码明确决策边界","kind":"summary","minutes":5,"bullets":["这是路由选择的教学简化，实际系统以路由表为准"],"notes":"逐行说明输入与输出，让学生提供同子网和跨子网的测试输入。讲完后回到路由表的最长前缀匹配，不把该伪代码当成完整网络栈。","visual":{"type":"code","language":"伪代码","code":"if same_subnet(src, dst, mask):\n    next_hop = dst\nelse:\n    next_hop = lookup_route(dst)\nsend_frame(resolve(next_hop), packet)"}}
+  ],"demos":[]
+}

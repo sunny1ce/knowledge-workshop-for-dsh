@@ -1,0 +1,84 @@
+{
+  "id": "binary",
+  "topic": "二进制位权",
+  "prerequisites": "理解整数加法",
+  "durationMinutes": 6,
+  "kind": "scene",
+  "knownAnswers": [
+    "显示 1010，8 和 2 对应的位被点亮。",
+    "1010"
+  ],
+  "curriculumTags": [
+    "计算机组成原理",
+    "二进制位权"
+  ],
+  "modules": [
+    {
+      "id": "binary",
+      "kind": "scene",
+      "title": "十进制转四位二进制",
+      "origin": "builtin",
+      "source": {
+        "html": "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>十进制转四位二进制</title><style>body{font:16px system-ui;color:#153365;margin:10px;text-align:center}output{display:block;font:bold 24px system-ui}input{width:70%;vertical-align:middle;accent-color:#245ddd}svg{width:100%;height:100px}line{stroke:#8ea8cc}text{fill:#164ca9;font:16px system-ui}</style></head><body>\n<svg viewBox=\"0 0 260 100\" role=\"img\" aria-label=\"二进制位权\"></svg><label>数值 <input type=\"range\" min=\"0\" max=\"15\" value=\"5\"></label><output></output><script>\nconst range=document.querySelector('input'),out=document.querySelector('output'),svg=document.querySelector('svg');\nfunction draw(){const n=+range.value;\nconst bits=n.toString(2).padStart(4,'0');out.textContent=n+' = '+bits+'₂';svg.innerHTML=[8,4,2,1].map((v,i)=>'<rect x=\"'+(10+62*i)+'\" y=\"10\" width=\"52\" height=\"46\" rx=\"7\" fill=\"'+(bits[i]==1?'#96ddca':'#e3ecff')+'\"/><text x=\"'+(31+i*62)+'\" y=\"40\">'+bits[i]+'</text><text x=\"'+(31+i*62)+'\" y=\"83\">'+v+'</text>').join('');\n}\nwindow.workshopModule={init(props,state){range.value=state.number;draw()},setProps(p){if(p.number!=null)range.value=p.number;draw()},getState(){return {number:+range.value}},reset(){range.value=5;draw()}};\nrange.oninput=()=>{draw();workshopEmit('state-changed',workshopModule.getState())};draw();\n</script></body></html>"
+      },
+      "state": {
+        "initial": {
+          "number": 5
+        },
+        "sharedKeys": [
+          "number"
+        ]
+      },
+      "steps": [
+        {
+          "id": "change",
+          "instruction": "拖动滑块至 10",
+          "hint": "从左向右按 8、4、2、1 读位权。",
+          "expectation": "显示 1010，8 和 2 对应的位被点亮。",
+          "check": {
+            "type": "state",
+            "key": "number",
+            "value": 10
+          }
+        },
+        {
+          "id": "zero",
+          "instruction": "先判断位权，再将滑块移到 0",
+          "hint": "注意各位或分量是否均归零。",
+          "expectation": "四位全为 0。",
+          "check": {
+            "type": "state",
+            "key": "number",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "binary-quiz",
+      "kind": "quiz",
+      "title": "十进制 10 对应哪组位权？",
+      "origin": "builtin",
+      "props": {
+        "hideUntilCorrect": "binary",
+        "choices": [
+          "1010",
+          "1001",
+          "0110"
+        ]
+      },
+      "steps": [
+        {
+          "id": "predict",
+          "instruction": "选择一个答案",
+          "hint": "从左向右按 8、4、2、1 读位权。",
+          "expectation": "10 = 8 + 2，按 8、4、2、1 的顺序写出 1010。",
+          "check": {
+            "type": "text",
+            "value": "1010"
+          }
+        }
+      ]
+    }
+  ]
+}

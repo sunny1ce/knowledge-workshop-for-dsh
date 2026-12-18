@@ -1,0 +1,382 @@
+@font-face{font-family:Workshop Display;src:url('/focus/assets/bricolage-grotesque-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+.personal-space-short{display:none}#personal-space{text-decoration:none;white-space:nowrap}
+@media(max-width:760px){#personal-space .personal-space-full{display:none}#personal-space .personal-space-short{display:inline}.focus-site .top-group-actions #personal-space{font-size:11px;padding:8px 2px}}
+body.focus-site{--blue:#15191f;--navy:#15191f;--line:#dce1e7;--muted:#596371;background:#f8fafc;color:#15191f;--group-border:#dce1e7;--group-muted:#596371}
+.focus-site button,.focus-site a{touch-action:manipulation}
+.focus-site :focus-visible{outline:3px solid #326cdb;outline-offset:3px}
+.focus-site .appbar{height:80px;padding:0 32px;background:#f8fafc;border-bottom:1px solid #dce1e7;gap:24px}
+.focus-site .brand{font-family:Workshop Display,"Noto Sans SC",sans-serif;font-size:23px;font-weight:700;color:#15191f;gap:10px}
+.focus-site .brand img{flex-shrink:0}
+.focus-site .app-actions{gap:24px}
+.focus-site #view-tools,.focus-site .top-tool-group:has(#view-tools),.focus-site .top-group-heading{display:none}
+.focus-site .top-tool-group+.top-tool-group{border:0;padding:0}
+.focus-site .top-group-actions{gap:12px}
+.focus-site .top-group-actions>.quiet{font-size:13px;padding:10px 14px;border-radius:10px}
+.focus-site .top-group-actions #settings-open{background:#15191f;color:#ffffff;box-shadow:none}
+.focus-site .original-site{font-size:12px;color:#596371;text-decoration:underline}
+.focus-site .workspace-splitter,.focus-site .mobile-tabs{display:none!important}
+body.focus-site[data-focus-view=preparation] .workspace{height:calc(100dvh - 80px);min-height:0;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-areas:"library conversation";grid-template-rows:minmax(0,1fr);background:#f8fafc}
+body.focus-site[data-focus-view=preparation] .materials{display:none!important}
+.focus-site .library{grid-area:library;min-height:0;padding:28px 18px 16px;background:#f3f8fc;border-color:#dce1e7;overflow:hidden}
+.focus-site .library-heading{padding:0 4px}
+.focus-site .library-heading h2{font-size:14px;font-weight:600}
+.focus-site .library-organization{border-color:#dce1e7}
+.focus-site .search{border-radius:10px;padding:9px 10px;background:#fff;border-color:#d4dde8}
+.focus-site .library-tools{flex-wrap:wrap;gap:0}
+.focus-site .course-item{padding:13px 12px;margin-bottom:8px;border-radius:12px}
+.focus-site .course-item.active{border-color:#c5d5f2;background:#e3edff}
+.focus-site .course-item strong{font-size:13px;color:#263243}
+.focus-site .library-bottom{font-size:11px}
+.focus-site .library-bottom small{display:none}
+body.focus-site[data-focus-view=preparation] .conversation{grid-area:conversation;display:flex!important;width:100%;max-width:1000px;height:100%;min-height:0;border:0;overflow:auto;background:transparent;margin:auto;padding:28px 48px 24px}
+.focus-site .preparation-banner{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:26px 0 36px}
+.focus-site .preparation-banner h2{font-size:36px;font-weight:600;line-height:1.5;letter-spacing:-1px;color:#15191f}
+.focus-site .preparation-banner img{image-rendering:pixelated;width:88px;height:88px;flex-shrink:0;transform:rotate(-5deg)}
+.focus-site .preparation-subtitle{display:block;font-size:13px;color:#596371;margin-top:12px}
+.focus-site .conversation:has(.message) .preparation-banner{display:none}
+.focus-site .preparation-course-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-shrink:0}
+.focus-site .preparation-course-bar>span{font-size:14px;color:#596371}
+.focus-site .conversation-label{display:none}
+.focus-site .conversation-context{border-bottom:1px solid #dce1e7;padding-bottom:14px}
+.focus-site .course-heading h1{font-size:20px;font-weight:600;color:#15191f}
+.focus-site .teaching-brief{padding-top:10px}
+.focus-site .messages{flex:1 1 120px;min-height:120px;padding:24px 0}
+.focus-site .message{width:calc(100% - 72px);margin-bottom:24px}
+.focus-site .message .message-body{max-width:100%;font-size:14px;padding:14px 18px;border:0;border-radius:4px 18px 18px;background:#fff;line-height:1.9}
+.focus-site .message.user .message-body{background:#202b39;color:#fff;border-radius:18px 4px 18px 18px}
+.focus-site .message .message-avatar{background:#15191f;border-radius:9px;width:30px;height:30px}
+.focus-site .message.user .message-avatar{background:#e8edf4;color:#263243}
+.focus-site .welcome h2{font-size:15px}
+.focus-site .sample-button{width:auto;min-width:240px;padding:16px 44px 16px 18px;border-radius:14px;background:#fff;border-color:#ccd7e5;box-shadow:none}
+.focus-site .sample-button span{font-size:14px}
+.focus-site .quick-task-section{padding-top:12px;border-color:#dce1e7}
+.focus-site .quick-task-section>.group-title{display:none}
+.focus-site .quick-tasks{gap:8px;padding-bottom:12px}
+.focus-site .quick-tasks button{border:1px solid #d4dde8;background:transparent;border-radius:9px;padding:8px 12px;font-size:12px}
+.focus-site .composer{border:1px solid #c6d1df;background:#fff;border-radius:18px;padding:16px 20px;flex-shrink:0;box-shadow:none}
+.focus-site .composer textarea{font-size:14px;line-height:1.8;min-height:64px;max-height:160px}
+.focus-site .request-options{grid-template-columns:minmax(160px,1fr) minmax(140px,1fr);column-gap:16px;max-width:100%;margin-bottom:12px}
+.focus-site .request-options legend{display:none}
+.focus-site .request-options select{border-radius:8px;padding:7px 10px;font-size:12px;height:34px}
+.focus-site .request-options #workload-note{font-size:11px}
+.focus-site .composer-tools{padding-top:10px;margin-top:8px}
+.focus-site .primary{background:#15191f;color:white;border-radius:10px;padding:10px 18px;font-size:13px;box-shadow:none}
+.focus-site .primary:hover{background:#334155}
+.focus-site .primary:disabled{box-shadow:none}
+.focus-site .run-panel{margin-bottom:12px;border-radius:10px;background:#f1f6ff;flex-shrink:0}
+.focus-site .source-recovery{border:0;padding-top:0;padding-bottom:4px}
+.focus-site .soft-button{border:1px solid #d4dde8;background:#fff;color:#263243;border-radius:9px;padding:8px 12px;font-size:12px;white-space:nowrap}
+.focus-site .soft-button:hover{background:#eaf1ff}
+.focus-site dialog{background:#f8fafc;border-radius:20px}
+.focus-site dialog .settings-section{background:#fff;border-radius:12px}
+.focus-site .protocol-note{background:#eaf1ff}
+.focus-site #toast{border-radius:12px}
+
+/* Classroom is a separate surface; the preparation assistant is fully hidden. */
+body.focus-site[data-focus-view=classroom]{overflow:hidden}
+body.focus-site[data-focus-view=classroom] .appbar{display:none}
+body.focus-site[data-focus-view=classroom] .workspace{display:block;height:calc(100dvh - 64px);min-height:0;position:absolute;inset:64px 0 0;grid-template-columns:none}
+body.focus-site[data-focus-view=classroom] .library,body.focus-site[data-focus-view=classroom] .conversation{display:none!important}
+.focus-site .classroom-header{position:fixed;inset:0 0 auto;height:64px;z-index:25;padding:10px 20px;display:flex;align-items:center;gap:12px;background:#f8fafc;border-bottom:1px solid #dce1e7}
+.focus-site .classroom-header>strong{font-size:14px;font-weight:600;max-width:26vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.focus-site #classroom-picker{margin-left:auto;min-width:100px;max-width:30vw}
+.focus-site #classroom-picker select{border:1px solid #d4dde8;border-radius:8px;background:white;font-size:12px;max-width:100%;padding:8px}
+body.focus-site[data-focus-view=classroom] .materials{display:flex!important;position:absolute;inset:0;margin:0;padding:0;background:#fff;width:100%;max-width:none;height:100%;overflow:hidden;container-type:normal;border:0}
+.focus-site .materials>.studio-heading,.focus-site #scene-workspace,.focus-site .material-browser{display:none!important}
+body.focus-site .course-workspace{flex:1;display:flex;min-height:0;overflow:hidden;padding:0;position:relative}
+body.focus-site .course-workspace[hidden]{display:none!important}
+body.focus-site .preview-stage,body.focus-site .preview-stage.preview-height-custom{border:0;box-shadow:none;border-radius:0;flex:1 1 auto;height:100%;min-height:0;margin:0}
+.focus-site .preview-empty{min-height:0}
+.focus-site .classroom-tools{position:relative;flex-shrink:0}
+.focus-site .classroom-tools>summary{cursor:pointer;font-size:12px;padding:8px 12px;border-radius:9px;background:white;border:1px solid #d4dde8;white-space:nowrap}
+.focus-site #classroom-tool-content{position:absolute;right:0;top:calc(100% + 12px);width:min(400px,90vw);max-height:calc(100dvh - 90px);overflow:auto;background:#f8fafc;border:1px solid #d4dde8;border-radius:14px;padding:18px;box-shadow:0 12px 28px #15191f20}
+.focus-site #classroom-tool-content>label{display:flex;flex-direction:column;gap:8px;font-size:12px;margin-bottom:16px}
+.focus-site #classroom-tool-content select{width:100%;padding:9px;border:1px solid #d4dde8;border-radius:8px;background:white;font-size:12px}
+.focus-site #classroom-tool-content .material-actions{flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.focus-site #classroom-tool-content .material-actions .quiet{font-size:12px;padding:8px}
+.focus-site #classroom-tool-content .delivery-section{margin:0;border:0;background:transparent;padding:0;border-top:1px solid #d4dde8;border-radius:0;padding-top:16px}
+.focus-site #classroom-tool-content .downloads{display:flex;gap:10px;flex-wrap:wrap;line-height:2;font-size:12px}
+.focus-site #classroom-tool-content .downloads>span{width:100%}
+.focus-site #classroom-tool-content .verification-panel{margin-top:16px;padding-top:12px}
+
+/* A source inspector, only present when a teacher explicitly selects a region. */
+.focus-site .region-inspector{position:fixed;right:0;top:64px;bottom:0;width:400px;z-index:22;background:#f8fafc;border-left:1px solid #ccd7e5;display:flex;flex-direction:column}
+body.focus-site.inspecting .materials{right:400px;width:calc(100% - 400px)}
+.focus-site #select-region[aria-pressed=true]{background:#dce9ff;border-color:#a7bfeb;color:#234f9b}
+.focus-site .inspector-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid #d4dde8}
+.focus-site .inspector-heading h2{font-size:18px;margin:0 0 8px}
+.focus-site .inspector-heading span{font-size:11px;color:#596371;line-height:1.7}
+.focus-site .inspector-scroll{overflow:auto;min-height:0;padding:20px;flex:1}
+.focus-site .selection-controls{display:flex;gap:8px;padding-bottom:18px}
+.focus-site .selection-controls button{border:1px solid #d4dde8;background:#fff;border-radius:8px;padding:8px 10px;font-size:12px}
+.focus-site #selected-element h3{font-size:12px;font-weight:600;margin:14px 0 8px}
+.focus-site #selected-element p{font-size:11px;line-height:1.8;overflow-wrap:anywhere;color:#536174}
+.focus-site #selected-selector{display:block;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#e8f0ff;padding:10px;border-radius:6px}
+.focus-site #selected-label{margin-top:8px;max-height:72px;overflow:auto}
+.focus-site #selected-code{font:11px/1.8 Consolas,monospace;tab-size:2;background:#202b39;color:#e7eef9;border-radius:8px;padding:14px;max-height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.focus-site #selected-resources{margin-top:8px}
+.focus-site #regional-form{margin-top:24px;border-top:1px solid #d4dde8;padding-top:18px}
+.focus-site #regional-form label{display:block;font-size:13px;font-weight:600;margin-bottom:10px}
+.focus-site #regional-prompt{display:block;width:100%;min-height:120px;border:1px solid #bccbdd;border-radius:10px;background:white;padding:12px;font-size:13px;line-height:1.8;resize:vertical;color:#202b39}
+.focus-site #apply-revision{margin-top:14px;width:100%}
+.focus-site #region-progress{font-size:12px;line-height:1.8;padding:12px;margin-top:16px;background:#e8f0ff;border-radius:8px;color:#294d87}
+.focus-site #regional-cancel{margin-top:12px}
+@media(max-width:1000px){
+  .focus-site .appbar{padding-inline:20px}
+  body.focus-site[data-focus-view=preparation] .workspace{grid-template-columns:200px minmax(0,1fr)}
+  body.focus-site[data-focus-view=preparation] .conversation{padding:24px}
+  .focus-site .preparation-banner h2{font-size:28px}
+  .focus-site .classroom-header>strong{display:none}
+  .focus-site #classroom-picker{max-width:32vw}
+}
+.lab-link{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;padding:8px 14px;margin:4px 0 10px;color:#184ebf;background:#e7f0ff;border-radius:10px;text-decoration:none}
+.lab-link:hover{background:#d2e3ff}
+@media(max-width:760px){
+  .focus-site .appbar{height:64px;padding:10px 14px;gap:8px}
+  .focus-site .brand{font-size:16px;gap:6px;white-space:nowrap}
+  .focus-site .brand img{width:26px;height:26px}
+  .focus-site .app-actions{gap:6px}
+  .focus-site .top-group-actions{gap:2px}
+  .focus-site .top-group-actions>.quiet{font-size:11px;padding:8px 6px}
+  .focus-site .original-site{font-size:10px}
+  body.focus-site[data-focus-view=preparation] .workspace{height:calc(100dvh - 64px);grid-template-columns:minmax(0,1fr);grid-template-rows:82px minmax(0,1fr);grid-template-areas:"library" "conversation"}
+  .focus-site .library,body.focus-site.preview-mode .library{display:grid;grid-area:library;padding:6px 14px;grid-template-columns:85px minmax(0,1fr);grid-template-rows:38px 30px;gap:0 8px;border-right:0;border-bottom:1px solid #dce1e7}
+  .focus-site .library-organization{display:contents}
+  .focus-site .library-heading{padding:0}
+  .focus-site .course-list{display:flex;gap:8px;overflow-x:auto;align-items:center;padding:0}
+  .focus-site .course-item{flex-shrink:0;padding:8px 10px;margin:0;max-width:200px}
+  .focus-site .library-tools{grid-column:1/3;grid-row:2;display:flex;justify-content:space-between;flex-wrap:nowrap}
+  .focus-site .search,.focus-site .library-bottom{display:none}
+  body.focus-site[data-focus-view=preparation] .conversation{padding:18px 16px;grid-area:conversation}
+  .focus-site .preparation-banner{padding:12px 0 24px}
+  .focus-site .preparation-banner h2{font-size:24px}
+  .focus-site .preparation-banner img{width:54px;height:54px}
+  .focus-site .preparation-subtitle{font-size:11px}
+  .focus-site .preparation-course-bar{margin-bottom:12px}
+  .focus-site .preparation-course-bar>span{font-size:12px}
+  .focus-site .course-heading h1{font-size:16px}
+  .focus-site .composer{padding:12px;border-radius:14px}
+  .focus-site .request-options{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px}
+  .focus-site .request-options select{font-size:11px;padding:6px}
+  .focus-site .quick-tasks{gap:6px}
+  .focus-site .quick-tasks button{font-size:11px;padding:7px 8px}
+  .focus-site .message{width:calc(100% - 48px)}
+  .focus-site .message .message-body{font-size:13px;padding:10px 12px}
+  .focus-site .messages{min-height:120px}
+  .focus-site .classroom-header{height:64px;padding:8px;gap:6px;flex-wrap:nowrap}
+  .focus-site .classroom-header .soft-button,.focus-site .classroom-tools>summary{font-size:10px;padding:8px 6px}
+  .focus-site #classroom-picker{max-width:none;min-width:0;flex:1;margin-left:0}
+  .focus-site #classroom-picker select{font-size:11px;width:100%;padding:8px 3px}
+  .focus-site .region-inspector{top:auto;left:0;right:0;bottom:0;width:100%;height:55dvh;border-left:0;border-top:1px solid #bccbdd;box-shadow:0 -8px 24px #15191f12}
+  body.focus-site.inspecting .materials{right:0;width:100%;bottom:55dvh;height:calc(100% - 55dvh)}
+  .focus-site .inspector-heading{padding:12px 16px}
+  .focus-site .inspector-scroll{padding:14px 16px}
+  .focus-site #selected-code{max-height:140px}
+}
+@media(prefers-reduced-motion:reduce){.focus-site *{scroll-behavior:auto;transition:none}}
+
+/* Keep conversation space ahead of the surrounding preparation controls. */
+body.focus-site[data-focus-view=preparation] .workspace{grid-template-columns:216px minmax(0,1fr)}
+body.focus-site[data-focus-view=preparation] .conversation{max-width:1360px;padding:18px 28px 20px;overflow:hidden}
+.focus-site .preparation-banner{display:none}
+.focus-site .preparation-course-bar{display:none}
+.focus-site .course-heading-actions{display:flex;align-items:center;gap:8px}
+.focus-site .course-heading-actions #enter-classroom{padding:8px 12px;font-size:12px}
+.focus-site .preparation-course-bar .primary{padding:8px 14px}
+.focus-site .conversation-context{padding-bottom:8px}
+.focus-site .course-heading{min-height:30px}
+.focus-site .course-heading h1{font-size:18px}
+.focus-site .teaching-brief{padding-top:5px}
+.focus-site .messages{flex:1 1 0;min-height:120px;padding:18px 0}
+.focus-site .quick-task-section{padding-top:8px}
+.focus-site .quick-tasks{padding:0 0 8px;gap:6px}
+.focus-site .quick-tasks button{padding:6px 10px}
+.focus-site .composer{padding:10px 14px;border-radius:14px}
+.focus-site .selection-ai-note{font-size:12px;line-height:1.7;color:#6d7d90;margin:4px 0 14px}
+.focus-site #text-edit-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}
+.focus-site #text-edit-status{flex-basis:100%;font-size:12px;color:#536174}
+.focus-site .composer .request-options,.focus-site .composer .request-options:has(.workload-picker.unlimited){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:0 0 8px;margin:0 0 8px}
+.focus-site .request-options .agent-task-picker,.focus-site .request-options .workload-picker:not(.unlimited){display:flex;align-items:center;gap:8px;margin:0;min-width:0;font-size:11px}
+.focus-site .request-options .agent-task-picker select,.focus-site .request-options .workload-picker select{height:30px;width:auto;max-width:240px;padding:4px 8px}
+.focus-site .request-options #workload-note,.focus-site .request-options #continuation-note{flex-basis:100%}
+.focus-site .composer .prompt-label{font-size:11px;margin-bottom:4px}
+.focus-site .composer textarea{height:64px;min-height:64px;max-height:220px}
+.focus-site .composer .composer-tools{padding-top:6px;margin-top:4px}
+.focus-site .composer .composer-tools .primary{padding:8px 16px}
+.focus-site .composer.input-expanded textarea{height:190px;min-height:190px;max-height:280px}
+.focus-site .run-panel{margin-bottom:8px}
+@media(max-width:1000px) and (min-width:761px){body.focus-site[data-focus-view=preparation] .workspace{grid-template-columns:190px minmax(0,1fr)}body.focus-site[data-focus-view=preparation] .conversation{padding:16px 20px}}
+@media(max-width:760px){
+  body.focus-site[data-focus-view=preparation] .workspace{grid-template-columns:minmax(0,1fr)}
+  body.focus-site[data-focus-view=preparation] .conversation{padding:12px 14px}
+  .focus-site .preparation-course-bar{margin-bottom:6px}
+  .focus-site .conversation-context{padding-bottom:6px}
+  .focus-site .course-heading h1{font-size:16px}
+  .focus-site .course-heading-actions .quiet{padding:4px 2px}
+  .focus-site .quick-tasks button{padding:5px 7px;font-size:11px}
+  .focus-site .composer{padding:9px 10px}
+  .focus-site .composer .request-options{gap:5px 8px}
+  .focus-site .request-options .agent-task-picker select{max-width:190px}
+  .focus-site .messages{min-height:100px;padding:14px 0}
+  .focus-site .composer.input-expanded textarea{height:150px;min-height:150px}
+}
+
+/* Scula: the reference backdrop stays around the work, away from reading text. */
+body.focus-site{--blue:#15191f;--navy:#15191f;--line:#dce1e7;--muted:#596371;--group-border:#dce1e7;--group-surface:#fff;--group-muted:#596371;background-color:#f7fbfe;background-image:radial-gradient(ellipse at 88% 12%,#4e8dff 0,transparent 50%),radial-gradient(ellipse at 38% 0,#ffdaa1 0,transparent 47%),radial-gradient(ellipse at 0 36%,#9cffe4 0,transparent 54%);background-attachment:fixed}
+.focus-site ::selection{background:#bbd5ff;color:#15191f}
+.focus-site *{scrollbar-color:#b5c0cf transparent;scrollbar-width:thin}
+.focus-site input,.focus-site textarea{caret-color:#326cdb}
+.focus-site a{text-underline-offset:3px}
+.focus-site .appbar{height:76px;padding:0 28px;background:transparent;border:0}
+.focus-site .brand{color:#15191f}
+.focus-site .brand img{width:32px;height:32px}
+.focus-site .app-actions{gap:20px}
+.focus-site .top-group-actions{gap:4px;background:#ffffffdc;border-radius:24px;padding:4px}
+.focus-site .top-group-actions>.quiet{padding:9px 13px;border-radius:20px;color:#263243}
+.focus-site .top-group-actions>.quiet:hover{background:#edf2f9}
+.focus-site .top-group-actions #settings-open{background:#15191f;color:white;box-shadow:none}
+.focus-site .top-group-actions #settings-open:hover{background:#334155}
+.focus-site .original-site{color:#263243;text-decoration:none}
+.focus-site .original-site:hover{text-decoration:underline}
+.focus-site .original-site-short{display:none}
+body.focus-site[data-focus-view=preparation] .workspace{height:calc(100dvh - 96px);margin:0 20px 20px;border:2px solid #1b2028;border-radius:28px;overflow:hidden;background:#fbfcfd}
+.focus-site .library{padding:24px 14px 16px;background:linear-gradient(160deg,#fdf7ec,#edfbf7 65%,#eff5ff);border-color:#dce1e7}
+.focus-site .library-heading{padding-bottom:12px}
+.focus-site .library-heading h2{font-size:15px;color:#15191f}
+.focus-site .library-heading .icon-button{background:#15191f;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;padding:0}
+.focus-site .search{border-radius:12px}
+.focus-site .search input::placeholder,.focus-site .composer textarea::placeholder,.focus-site dialog input::placeholder,.focus-site dialog textarea::placeholder{color:#637083}
+.focus-site .library-tools select,.focus-site .library-tools .quiet{color:#536174;font-size:11px}
+.focus-site .course-item{border-radius:14px}
+.focus-site .course-item:hover{background:#ffffffc9}
+.focus-site .course-item.active{border-color:#c5d5f2;background:#fff}
+.focus-site .course-item.active strong{color:#2551a0}
+.focus-site .course-item span,.focus-site .course-item small,.focus-site .library-bottom{color:#596371}
+.focus-site .local-dot{background:#297d67}
+body.focus-site[data-focus-view=preparation] .conversation{max-width:none;margin:0;background:linear-gradient(125deg,#fffdf9,#f8fcff 65%,#f0fbf7)}
+.focus-site .course-heading h1{font-size:20px;letter-spacing:-.02em;color:#15191f}
+.focus-site .course-heading-actions .quiet,.focus-site #edit-brief,.focus-site #brief-summary{color:#536174}
+.focus-site .message .message-body{border:1px solid #e1e6ed;color:#202b39}
+.focus-site .message.user .message-body{background:#202b39;color:#fff;border-color:#202b39}
+.focus-site .message .message-avatar{background:#e3edff;color:#234f9b}
+.focus-site .message.user .message-avatar{background:#202b39;color:#fff}
+.focus-site .message .message-label,.focus-site .message.assistant .message-label b{color:#536174}
+.focus-site .welcome{padding-top:clamp(16px,5vh,60px)}
+.focus-site .welcome h2{font-size:clamp(22px,2.2vw,32px);font-weight:600;letter-spacing:-.02em;color:#15191f;margin-bottom:22px}
+.focus-site .sample-button{border-radius:16px;box-shadow:none;padding:18px 48px 18px 20px}
+.focus-site .sample-button span,.focus-site .sample-button svg{color:#253953}
+.focus-site .sample-button:hover{background:#f0f5ff;border-color:#326cdb}
+.focus-site .quick-tasks button{border-radius:20px;background:white;color:#43526a}
+.focus-site .quick-tasks button:hover{background:#e8f0ff;border-color:#a7bfeb;color:#234f9b}
+.focus-site .composer{border-color:#bdc9d8;border-radius:18px;box-shadow:none}
+.focus-site .composer:focus-within{border-color:#326cdb;box-shadow:none}
+.focus-site #expand-input,.focus-site #edit-brief{background:#eef3fa;border-radius:6px}
+.focus-site .quiet:hover{background:#edf3ff;color:#234f9b}
+.focus-site .request-options select{color:#263243;background:#f7f9fc;border-color:#dce1e7}
+.focus-site .request-options label,.focus-site .composer .prompt-label,.focus-site .composer .composer-tools .quiet,.focus-site .shortcut{color:#596371}
+.focus-site .primary{border-radius:12px;box-shadow:none}
+.focus-site .primary:disabled{background:#dce1e7;color:#596371;opacity:1}
+.focus-site .run-panel{border:1px solid #d0dced;border-radius:12px}
+.focus-site .run-panel.failed{background:#fff5f2;border-color:#e4c5ba}
+.focus-site .reference{background:#e8f0ff;color:#354e76}
+.focus-site dialog{background:#f8fafc;color:#202b39;border-radius:22px}
+.focus-site dialog::backdrop{background:#17212e70}
+.focus-site dialog input:not([type=checkbox]),.focus-site dialog textarea,.focus-site dialog select{border-color:#c6d1df;color:#202b39;border-radius:10px}
+.focus-site .protocol-note strong{color:#284f8e}.focus-site .protocol-note span{color:#4d6181}
+.focus-site .runtime-status{background:#eef3fa;color:#3d516e}
+.focus-site .settings-section h3,.focus-site .group-title{color:#263243}
+.focus-site .archived-banner,.focus-site .archived-banner .quiet,.focus-site #old-version-note{font-size:11px}
+.focus-site .version-note{font-size:11px;color:#596371}
+.focus-site .response-settings>select{color:#263243;border-color:#c6d1df}
+.focus-site .secondary{border-color:#ccd7e5;background:#fff;color:#263243}
+body.focus-site[data-focus-view=classroom]{background:#fff}
+.focus-site #classroom-tool-content{background:#f8fafc;box-shadow:0 12px 28px #17212e20}
+.focus-site #select-region[aria-pressed=true]{background:#202b39;color:#fff;border-color:#202b39}
+@media(max-width:1000px) and (min-width:761px){body.focus-site[data-focus-view=preparation] .workspace{margin-inline:14px}}
+@media(max-width:760px){
+ .focus-site .appbar{height:64px;padding:10px 14px;gap:8px}
+ .focus-site .brand{font-size:16px;white-space:nowrap}.focus-site .brand img{width:26px;height:26px}
+ .focus-site .app-actions{gap:8px}.focus-site .top-group-actions{gap:0;padding:2px}
+ .focus-site .top-group-actions>.quiet{font-size:11px;padding:8px 7px}
+ .focus-site .original-site{display:block;font-size:11px;white-space:nowrap}
+ .focus-site .original-site-full{display:none}.focus-site .original-site-short{display:inline}
+ body.focus-site[data-focus-view=preparation] .workspace{height:calc(100dvh - 72px);margin:0 6px 8px;border-width:1px;border-radius:20px}
+ .focus-site .library,body.focus-site.preview-mode .library{padding:6px 12px}
+ .focus-site .library-heading h2{font-size:12px;white-space:nowrap}.focus-site .library-heading .icon-button{width:25px;height:25px}
+ .focus-site .course-heading{flex-wrap:wrap;gap:6px;align-items:flex-start}
+ .focus-site .course-heading>div:first-child{flex:1 0 100%;min-width:0}
+ .focus-site .course-heading h1{font-size:16px}
+ .focus-site .course-heading-actions{width:100%;justify-content:flex-end}
+ body.focus-site[data-focus-view=preparation] .conversation{padding:12px}
+ .focus-site .course-heading-actions{gap:6px}.focus-site .course-heading-actions #enter-classroom{padding:7px 10px}
+ .focus-site .composer{border-radius:14px}.focus-site .message{width:calc(100% - 36px)}
+ .focus-site .classroom-header .soft-button,.focus-site .classroom-tools>summary{font-size:11px}
+ .focus-site .welcome{padding-top:16px}.focus-site .welcome h2{font-size:22px}
+ .focus-site .region-inspector{box-shadow:none}
+}
+
+/* The classroom shares the preparation backdrop, with the lesson in a framed stage. */
+body.focus-site[data-focus-view=classroom]{background-color:#f7fbfe;background-image:radial-gradient(ellipse at 88% 0,#4e8dff,transparent 55%),radial-gradient(ellipse at 38% 0,#ffdaa1,transparent 50%),radial-gradient(ellipse at 0 40%,#9cffe4,transparent 55%)}
+.focus-site .brand .app-version{display:inline;font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:400;color:#43526a;white-space:nowrap}
+@media(max-width:760px){.focus-site .brand{position:relative;padding-bottom:12px}.focus-site .brand .app-version{position:absolute;left:32px;bottom:-2px;font-size:11px}}
+.focus-site .classroom-header{height:76px;padding:12px 24px;gap:12px;background:transparent;border:0}
+.focus-site .classroom-header>strong{font-size:16px;color:#15191f;letter-spacing:-.02em;max-width:30vw}
+.focus-site .classroom-header .soft-button,.focus-site .classroom-tools>summary{border-radius:20px;background:#fff;border:1px solid #d4dde8;color:#263243;padding:9px 14px;font-size:12px;line-height:1.5}
+.focus-site .classroom-header .soft-button:hover,.focus-site .classroom-tools>summary:hover{background:#edf3ff}
+.focus-site #classroom-fullscreen,.focus-site .classroom-tools[open]>summary{background:#15191f;color:#fff;border-color:#15191f}
+.focus-site #classroom-picker select{background:#fff;border-radius:12px;border-color:#c6d1df;padding:10px 12px;font-size:12px;color:#263243}
+body.focus-site[data-focus-view=classroom] .workspace{inset:76px 14px 14px;height:auto;border:2px solid #1b2028;border-radius:24px;overflow:hidden;background:#f6faff}
+body.focus-site[data-focus-view=classroom] .materials{background:#f6faff}
+.focus-site #classroom-tool-content{top:calc(100% + 14px);border-radius:18px;padding:20px;background:#f8fafc;border-color:#cbd6e4}
+.focus-site #classroom-tool-content .material-actions .quiet{border:1px solid #dce1e7;background:#fff;border-radius:10px;color:#263243}
+.focus-site #classroom-tool-content .delivery-section{border-color:#dce1e7}
+.focus-site #classroom-tool-content .downloads a{color:#294f8c}
+.focus-site #classroom-tool-content .downloads .download-all{background:#15191f;color:#fff;padding:8px 12px;border-radius:10px}
+.focus-site .region-inspector{top:78px;right:16px;bottom:16px;background:#f8fafc;border-radius:0 21px 21px 0;border-color:#cbd6e4;overflow:hidden}
+.focus-site .inspector-heading{padding:22px 20px;background:#edf3ff}
+.focus-site .inspector-heading h2{color:#15191f}
+.focus-site .inspector-scroll{padding:20px}
+.focus-site #selected-code{border-radius:12px}
+.focus-site .selection-controls button{border-radius:10px}
+@media(max-width:1000px) and (min-width:761px){
+ .focus-site .classroom-header{padding-inline:16px;gap:8px}
+ .focus-site .classroom-header>strong{display:block;max-width:18vw;min-width:0;font-size:14px}
+ .focus-site #classroom-picker{max-width:28vw}
+}
+@media(max-width:760px){
+ .focus-site .classroom-header{height:104px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:36px 36px;gap:6px 8px}
+ .focus-site #back-preparation{grid-column:1;grid-row:1}
+ .focus-site .classroom-header>strong{display:block;grid-column:2/4;grid-row:1;max-width:none;min-width:0;font-size:14px}
+ .focus-site #classroom-fullscreen{grid-column:4;grid-row:1}
+ .focus-site #classroom-picker{grid-column:1/3;grid-row:2;min-width:0;max-width:none;margin:0}
+ .focus-site #classroom-picker select{width:100%;padding:8px;font-size:11px;min-width:0}
+ .focus-site #select-region{grid-column:3;grid-row:2}
+ .focus-site .classroom-tools{grid-column:4;grid-row:2}
+ .focus-site .classroom-header .soft-button,.focus-site .classroom-tools>summary{font-size:11px;padding:8px 10px}
+ body.focus-site[data-focus-view=classroom] .workspace{inset:104px 6px 8px;border-width:1px;border-radius:18px}
+ .focus-site #classroom-tool-content{position:fixed;inset:104px 12px auto auto;max-height:calc(100dvh - 120px);width:min(400px,calc(100vw - 24px));padding:16px}
+ .focus-site .region-inspector{left:7px;right:7px;bottom:9px;top:auto;width:auto;height:min(55dvh,440px);border-radius:0 0 16px 16px;border-left:0;border-top:1px solid #ccd7e5}
+ body.focus-site.inspecting .materials{bottom:min(55dvh,440px);height:calc(100% - min(55dvh,440px))}
+ .focus-site .inspector-heading{padding:14px 16px}
+ .focus-site .inspector-scroll{padding:14px 16px}
+}
+
+body.focus-site.embedded-focus{background:#f2f6fc;color:#172745}
+body.focus-site.embedded-focus .appbar{display:none!important}
+body.focus-site.embedded-focus[data-focus-view=preparation] .workspace{height:100dvh;max-height:100dvh;inset:0;gap:12px;padding:0;border:0;background:transparent}
+body.focus-site.embedded-focus[data-focus-view=preparation] :is(.sidebar,.library,.chat,.course-picker,.composer){border-color:#dce6f2;border-width:1px;border-radius:14px;box-shadow:none}
+body.focus-site.embedded-focus[data-focus-view=preparation] :is(button.primary,#send){background:#245cda;color:white;border-color:transparent}
+body.focus-site.embedded-focus[data-focus-view=classroom] .workspace{border:1px solid #d6dfef;border-radius:12px;inset-inline:6px;bottom:6px}
+body.focus-site.embedded-focus[data-theme=forest]{background:#ecf6f2}
+body.focus-site.embedded-focus[data-theme=forest] :is(button.primary,#send){background:#136848}
+body.focus-site.embedded-focus[data-theme=night]{background:#101a2b;color-scheme:dark}
+body.focus-site.embedded-focus[data-theme=night][data-focus-view=preparation] :is(.sidebar,.library,.chat,.course-picker,.composer,.course-item,.course-list,.course-heading){background:#1c2b43;color:#ebf3ff;border-color:#405471}
+body.focus-site.embedded-focus[data-theme=night][data-focus-view=preparation] :is(input,select,textarea,button:not(.primary),.course-item.active){background:#253c5c;color:#e4eeff;border-color:#4c6991}
+body.focus-site.embedded-focus[data-theme=night] .workspace :is(h1,h2,h3,p,small,label,strong){color:inherit}
+
+body.focus-site.projecting[data-focus-view=classroom] #classroom-header{display:none}
+body.focus-site.projecting[data-focus-view=classroom] .workspace{position:fixed;inset:0;width:100%;height:100dvh;max-height:none;border:none;border-radius:0}
+#exit-projection{position:fixed;top:10px;right:12px;z-index:20;padding:6px 12px;border:1px solid #d8e2f1;border-radius:9px;background:#fff;color:#183966;font-size:13px}
+#open-presenter{width:100%;margin-bottom:12px}
+
+#static-hints li:focus{outline:2px solid #16645f;outline-offset:3px;background:#e9f6f2;color:#163e38;scroll-margin:24px}

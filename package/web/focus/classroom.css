@@ -1,0 +1,77 @@
+/* Scula classroom. Scoped to generated course pages; demos retain their own designs. */
+:root:where([data-workshop-classroom=course]){
+  color-scheme:light;--paper:#f6faff;--ink:#202b39;--teal:#15191f;--muted:#596371;--line:#dce1e7;
+  color:var(--ink);background:#f6faff;
+  background-image:radial-gradient(ellipse at 100% 0,#d6e6ff,transparent 48%),radial-gradient(ellipse at 0 40%,#e0fff3,transparent 52%),radial-gradient(ellipse at 35% 0,#fff1d9,transparent 50%);
+  background-attachment:fixed;
+}
+:where([data-workshop-classroom=course]) *{scrollbar-color:#b5c0cf transparent;scrollbar-width:thin}
+:where([data-workshop-classroom=course]) ::selection{background:#bbd5ff;color:#15191f}
+:where([data-workshop-classroom=course]) main{max-width:1280px;padding:24px 32px 32px}
+:where([data-workshop-classroom=course]) a{color:#294f8c;text-underline-offset:4px}
+:where([data-workshop-classroom=course]) h1{color:#15191f;letter-spacing:-.025em;line-height:1.4}
+:where([data-workshop-classroom=course]) h2{color:#202b39}
+:where([data-workshop-classroom=course]) .topline{padding:0 0 16px;border-color:#d6e0ed;gap:12px;font-size:13px}
+:where([data-workshop-classroom=course]) .topline>a{font-weight:600;text-decoration:none}
+:where([data-workshop-classroom=course]) button,:where([data-workshop-classroom=course]) .primary-link{
+  border:1px solid #15191f;background:#15191f;color:#fff;border-radius:12px;padding:10px 18px;line-height:1.5;box-shadow:none;
+}
+:where([data-workshop-classroom=course]) button:hover,:where([data-workshop-classroom=course]) .primary-link:hover{background:#334155;filter:none}
+:where([data-workshop-classroom=course]) button.secondary{background:#fff;color:#263243;border-color:#ccd7e5}
+:where([data-workshop-classroom=course]) button:disabled{background:#dce1e7;border-color:#dce1e7;color:#596371;cursor:not-allowed;opacity:1}
+:where([data-workshop-classroom=course]) select,:where([data-workshop-classroom=course]) textarea{border:1px solid #c6d1df;background:#fff;color:#202b39;border-radius:12px}
+:where([data-workshop-classroom=course]) :focus-visible{outline:3px solid #326cdb;outline-offset:3px}
+:where([data-workshop-classroom=course]) .presentation{max-width:1440px}
+:where([data-workshop-classroom=course]) .course-slide{
+  border:1px solid #dce1e7;border-left:0;border-radius:24px;background:#fff;margin:20px 0;padding:clamp(28px,4vw,60px);min-height:60vh;
+}
+:where([data-workshop-classroom=course]) .course-slide h1{font-size:clamp(28px,3.4vw,46px);max-width:26ch;margin:8px 0 28px}
+:where([data-workshop-classroom=course]) .course-slide h2{font-size:20px;margin-bottom:16px;color:#536174}
+:where([data-workshop-classroom=course]) .course-slide ul{font-size:clamp(19px,2vw,28px);line-height:1.85;max-width:68ch}
+:where([data-workshop-classroom=course]) .course-slide li+li{margin-top:18px}
+:where([data-workshop-classroom=course]) .slide-meta{font-size:13px;line-height:1.8;color:#596371}
+:where([data-workshop-classroom=course]) .slide-demo{font-size:16px;background:#eaf1ff;border-radius:12px;padding:10px 16px;text-decoration:none}
+:where([data-workshop-classroom=course]) .slide-controls{border:1px solid #dce1e7;background:#fff;border-radius:18px;padding:10px;gap:12px;font-size:14px}
+:where([data-workshop-classroom=course]) .slide-controls select{border-color:#e0e6ef;background:#f7f9fc;padding:9px 12px;max-width:none}
+:where([data-workshop-classroom=course]) .slide-controls output{font-variant-numeric:tabular-nums;color:#536174;padding-inline:6px}
+:where([data-workshop-classroom=course]) #presentation-status{font-size:12px;margin-top:12px;color:#596371}
+:where([data-workshop-classroom=course]) .notes{max-width:1040px}
+:where([data-workshop-classroom=course]) .notes>header{padding:28px 0 20px}
+:where([data-workshop-classroom=course]) .notes>header h1{font-size:clamp(26px,3vw,38px)}
+:where([data-workshop-classroom=course]) .notes-page{border:1px solid #dce1e7;border-radius:20px;background:#fff;padding:28px 32px;margin-top:24px}
+:where([data-workshop-classroom=course]) .notes-page h2{font-size:24px}
+:where([data-workshop-classroom=course]) .notes .prose{font-size:16px;line-height:1.95;max-width:72ch}
+:where([data-workshop-classroom=course]) .notes-demo{border:0;border-radius:14px;background:#edf4ff;padding:20px 24px}
+:where([data-workshop-classroom=course]) .downloads{gap:20px;border-color:#dce1e7}
+:where([data-workshop-classroom=course]) .outline{background:#fff;border:1px solid #dce1e7;border-collapse:separate;border-spacing:0;border-radius:18px;overflow:hidden}
+:where([data-workshop-classroom=course]) .outline th,:where([data-workshop-classroom=course]) .outline td{padding:16px 20px;border-color:#e6ebf2}
+:where([data-workshop-classroom=course]) .outline th{background:#edf3fc;color:#536174}
+:where([data-workshop-classroom=course]) .experiment{border-radius:18px;overflow:hidden;background:#fff;border-color:#dce1e7}
+:where([data-workshop-classroom=course]) .pane+.pane{background:#edf4ff;border-color:#dce1e7}
+:where([data-workshop-classroom=course]) .status{border-width:1px;border-radius:12px}
+:where([data-workshop-classroom=course]) footer{font-size:12px;color:#596371;border-color:#dce1e7}
+@media(max-width:700px){
+  :where([data-workshop-classroom=course]) main{padding:16px 12px 24px}
+  :where([data-workshop-classroom=course]) .course-slide{padding:24px 20px;border-radius:18px;margin:14px 0;min-height:50vh}
+  :where([data-workshop-classroom=course]) .course-slide h1{font-size:27px;margin-bottom:22px}
+  :where([data-workshop-classroom=course]) .course-slide ul{font-size:19px;line-height:1.8;padding-left:22px}
+  :where([data-workshop-classroom=course]) .slide-controls{gap:8px;border-radius:14px;font-size:12px;padding:8px}
+  :where([data-workshop-classroom=course]) .slide-controls button{padding:8px 12px}
+  :where([data-workshop-classroom=course]) .slide-controls select{order:2;flex-basis:100%;font-size:12px}
+  :where([data-workshop-classroom=course]) .slide-controls output{margin-left:auto}
+  :where([data-workshop-classroom=course]) .notes-page{padding:22px 18px;border-radius:16px}
+  :where([data-workshop-classroom=course]) .notes-demo{padding:16px}
+  :where([data-workshop-classroom=course]) .outline th,:where([data-workshop-classroom=course]) .outline td{padding:12px 10px;font-size:13px}
+}
+@media print{
+  :root:where([data-workshop-classroom=course]){background:#fff;color:#000}
+  :where([data-workshop-classroom=course]) main{padding:0;max-width:none}
+  :where([data-workshop-classroom=course]) .course-slide{display:block;min-height:0;border:0;border-radius:0;margin:0;padding:24px;break-after:page}
+  :where([data-workshop-classroom=course]) .notes-page{border:0;background:white;padding:12px 0;border-radius:0}
+  :where([data-workshop-classroom=course]) .slide-controls,:where([data-workshop-classroom=course]) .topline,:where([data-workshop-classroom=course]) #presentation-status{display:none!important}
+}
+
+html.projection .presentation .topline{display:none!important}
+html.projection .presentation{padding-top:10px}
+html.projection .course-slide{margin-top:0}
+html.projection .course-slide .slide-meta{padding-right:100px}

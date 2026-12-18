@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>演示备课 · 知识点工坊</title><link rel="icon" href="/focus/assets/workshop-mark.svg"><link rel="stylesheet" href="/focus/lab.css"><script type="module" src="/focus/lab.js"></script></head>
+<body>
+<header id="top"><strong><img src="/focus/assets/workshop-mark.svg" alt="">知识点工坊</strong><nav><a href="/focus/">AI 备课</a><a href="/campus/" id="manage">教学管理</a><a id="all" href="/">全部功能</a></nav></header>
+<main class="atelier" aria-busy="true">
+<div class="workbar" inert>
+ <input id="title" aria-label="课件标题" required maxlength="90" placeholder="为课件命名">
+ <button type="button" id="draft-status" title="查看本机草稿，按 Ctrl 或 ⌘ 加 S 立即保存" aria-haspopup="dialog" aria-controls="draft-dialog">本机草稿</button>
+ <div class="edit-tools"><button id="undo" disabled>撤销</button><button id="redo" disabled>重做</button><button id="reset">恢复原稿</button></div>
+ <button id="save-copy" disabled>另存副本</button><button id="save-project" disabled>保存项目</button><button id="rehearse" disabled>试讲</button><button id="create" class="primary" disabled>生成并放映</button>
+</div>
+<div class="layout-bar">
+ <button id="toggle-pages" aria-controls="page-panel" aria-expanded="true">收起目录</button>
+ <small id="save-location" role="status">未保存到项目</small>
+ <button id="toggle-tools" aria-controls="tool-panel" aria-expanded="true">收起工具</button>
+</div>
+<div class="grid" inert>
+<section class="pages" id="page-panel">
+ <input type="range" id="page-size" class="resize-panel" min="16" max="29" value="18" aria-label="页面目录宽度">
+ <div class="row page-bar"><h2>页面</h2><button id="add-page">＋ 新增页</button></div>
+ <small id="page-count"></small>
+ <div id="outline" aria-label="放映顺序" role="group"></div>
+ <div class="order-tools"><button id="page-up" title="将当前页前移">前移</button><button id="page-down" title="将当前页后移">后移</button></div>
+ <label id="page-picker">跳转到放映页<select id="page"></select></label>
+ <label>课件来源<select id="project"><option value="">新建微实验课件</option></select></label>
+ <label id="history" hidden>选择版本<select id="versions"></select></label>
+ <div id="version-tools" hidden>
+  <button id="compare">与最新版比较</button><button id="restore-version">恢复为新版</button>
+  <label>新版本说明<input id="version-note" maxlength="200" placeholder="选填，说明本次改动"></label>
+  <button id="attach" hidden>关联已保存版本到课次</button>
+ </div>
+ <button id="blank">新建空白课件</button>
+ <details id="course-info"><summary>封面与教学目标</summary>
+ <label>授课对象<input id="audience" maxlength="120"></label>
+ <label>知识基础<textarea id="prior" rows="2" maxlength="500"></textarea></label>
+ <label>教学目标（每行一项，最多四项）<textarea id="objectives" rows="5" placeholder="写明学科和本节课的学习目标"></textarea></label>
+ </details>
+</section>
+<section class="drawing">
+ <div class="row stage-bar"><strong id="canvas-title">当前页面</strong><label class="timing">本页<input id="minutes" type="number" min="1" max="240" step="1" aria-label="本页时长（分钟）">分钟</label><label class="timing">互动<input id="interaction-seconds" type="number" min="0" max="14400" step="1" placeholder="自动" aria-label="互动时间（秒）">秒</label><label id="step-option" hidden><input type="checkbox" id="step-start">进入时只显示问题</label><button id="auto-layout">自动排版</button></div>
+ <details id="time-plan"><summary id="time-summary"></summary>
+ <div class="row"><label class="timing">机动<input id="buffer-seconds" type="number" min="0" max="14400" step="1" aria-label="机动时间（秒）">秒</label>
+ <button id="make-cue" type="button">生成课堂提示稿</button><button id="rebalance" type="button">重新分配时间</button></div>
+ <small id="time-total"></small><p id="local-cue" hidden></p></details>
+ <div class="paper">
+   <input id="slide-title" aria-label="本页标题" placeholder="输入本页标题" maxlength="90" disabled>
+   <div id="points"></div>
+   <div id="stage" aria-label="模块画布"></div>
+ </div>
+ <p id="drag-help" class="help">拖动标题移动模块，拖到另一块中央可交换位置。右下角缩放，Esc 取消。</p>
+ <div class="row insert"><select aria-label="添加模块" id="module"></select><button id="add">＋ 放到本页</button></div>
+ <div class="page-actions"><button id="add-point">＋ 要点</button><button id="add-quiz">＋ 选择题</button><button id="duplicate">复制本页</button><button id="remove-page">删除本页</button></div>
+ <label>教师讲稿<textarea id="notes" maxlength="3000" rows="3" placeholder="填写本页讲授提示（选填）"></textarea></label>
+</section>
+<aside class="inspector" id="tool-panel">
+ <input type="range" id="tool-size" class="resize-panel" min="20" max="33" value="24" aria-label="创作工具宽度">
+ <div class="tools" role="group" aria-label="创作工具"><button data-tab="options" aria-pressed="true">属性</button><button data-tab="library">实验</button><button data-tab="assistant">AI 助手</button></div>
+ <section class="options"><h2>本页模块</h2><div id="blocks"></div>
+ <label>课件风格<select id="theme"><option value="">默认</option><option value="academic">学术</option><option value="bright">明亮</option><option value="dark">深色</option></select></label>
+ <details id="template"><summary>使用学校 PPTX 模板</summary>
+<input type="file" id="ppt" aria-describedby="mapping" accept=".pptx" aria-label="学校 PPTX 模板">
+<p id="mapping" role="status">支持单母版、纯色背景和标题与内容占位符。</p>
+<label><input type="checkbox" id="keep">另存原模板到新项目源目录</label><button id="clear">移除模板</button></details>
+
+ </section>
+ <section class="library" hidden><div class="row"><h2>选实验</h2><button id="open-import">导入实验</button><input type="file" id="import" accept=".json" hidden></div>
+<input type="search" id="search" aria-label="搜索微实验" placeholder="搜索主题或课程方向">
+<div id="experiments"></div>
+<details><summary>保存当前课件的模块为微实验</summary>
+<label>实验主题<input id="topic" maxlength="120"></label><label>已知答案<input id="answers" maxlength="400"></label>
+<button id="save">保存到本机</button></details></section>
+ <section class="assistant" hidden><h2>AI 协作</h2>
+ <label>备课方式<select id="intent"><option value="revise">修改当前页</option><option value="plan">先讨论教学方案</option><option value="generate">生成整套材料</option></select></label>
+ <label>教学要求<textarea id="instruction" rows="6" placeholder="例如：给本页补一道容易选错的题，说明原因。"></textarea></label>
+ <button class="primary" id="handoff">保存副本并交给 AI</button><p class="help">会带上当前页和选中模块。确认发送后才调用模型。</p>
+ <a id="ai" href="/focus/">从头设计新实验</a></section>
+</aside>
+</div>
+<dialog id="practice" aria-labelledby="practice-title">
+ <div class="row"><h2 id="practice-title">试讲</h2><button id="speaker-toggle" aria-expanded="false" aria-controls="speaker">讲稿与计时</button><button id="end-practice">返回编辑</button></div>
+ <div class="practice-content">
+  <iframe title="课件试讲" sandbox="allow-scripts allow-same-origin" allow="fullscreen"></iframe>
+  <aside id="speaker" hidden>
+   <div class="row"><strong id="clock">00:00</strong><button id="pause-clock">暂停</button><button id="reset-clock">归零</button></div>
+   <p id="speaker-position"></p><h3 id="speaker-heading"></h3>
+   <label><input type="checkbox" id="cue-mode"> 课堂提示稿</label><div id="speaker-script"></div><div id="speaker-guide"></div><p id="upcoming"></p>
+  </aside>
+ </div>
+</dialog>
+<dialog id="draft-dialog" aria-labelledby="draft-heading">
+ <div class="row"><h2 id="draft-heading">本机草稿</h2><button id="draft-close">关闭</button></div>
+ <p class="help">仅保存在当前浏览器。恢复会替换画布，可以撤销。长期保留请保存项目。</p>
+ <div id="draft-list"></div>
+</dialog>
+<dialog id="difference" aria-labelledby="diff-title"><div class="row"><h2 id="diff-title">版本差异</h2><button id="close-diff">关闭</button></div><p id="diff-versions"></p><div id="changes"></div></dialog>
+<div id="page-menu" popover="auto"><button data-page-action="duplicate">复制本页</button><button data-page-action="page-up">前移</button><button data-page-action="page-down">后移</button><button data-page-action="remove-page">删除本页</button></div>
+<dialog id="quiz" aria-labelledby="quiz-label"><form id="question-form">
+ <h2 id="quiz-label">添加课堂选择题</h2>
+ <label>题目<input name="question" maxlength="80" required></label>
+ <label>选项 A<input name="a" maxlength="70" required></label>
+ <label>选项 B<input name="b" maxlength="70" required></label>
+ <label>正确答案<select name="correct"><option value="a">选项 A</option><option value="b">选项 B</option></select></label>
+ <label>答错时的提示<input name="hint" maxlength="90" required></label>
+ <label>答对后的解析<input name="explanation" maxlength="160" placeholder="选填，解释答案成立的原因"></label>
+ <p id="question-error" role="alert"></p>
+ <div class="row"><button type="button" id="cancel-quiz">取消</button><button type="submit" class="primary">添加到本页</button></div>
+</form></dialog>
+<div id="notice" role="status" hidden></div>
+</main></body></html>

@@ -1,0 +1,53 @@
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+.notes { max-width: 960px; }
+.notes-page { padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--line); }
+.notes-meta, .slide-meta { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.notes h2 { margin: 16px 0 12px; font-size: 24px; }
+.notes h3 { margin-bottom: 12px; font-size: 18px; }
+.notes h4 { font-size: 16px; margin: 18px 0 4px; }
+.notes-demo { padding: 18px 24px; border-left: 3px solid var(--teal); background: #edf4ef; margin: 24px 0; }
+.notes-teaching { margin-top: 28px; }
+.notes-teaching .teaching-section { padding: 20px 0; border-top: 1px solid #c9d6e8; }
+.notes-teaching .teaching-section:first-child { border-top: 0; padding-top: 0; }
+.notes-teaching h3 { color: #15191f; font-size: 20px; margin: 0 0 16px; }
+.notes-teaching h4 { color: #536174; font-size: 16px; margin: 20px 0 6px; }
+.notes-teaching .prose { font-size: 18px; line-height: 1.9; max-width: 70ch; margin: 0 0 16px; color: #15191f; }
+.notes-teaching .teaching-notes .prose { color: #536174; font-size: 16px; }
+.presentation { max-width: 1440px; }
+.course-slide { position: relative; background: #fffef9; margin: 24px 0; padding: 38px 56px; border-left: 8px solid var(--teal); min-height: 62vh; overflow-wrap: anywhere; }
+.course-slide h1 { font-size: clamp(28px, 3.4vw, 48px); margin-bottom: 32px; }
+.course-slide h2 { font-size: 22px; }
+.course-slide ul { font-size: clamp(20px, 2.2vw, 32px); line-height: 1.7; }
+.course-slide li + li { margin-top: 20px; }
+.slide-demo { display: inline-block; margin-top: 20px; font-size: 20px; }
+.slide-controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.slide-controls select { flex: 1; min-width: 0; max-width: 640px; }
+.slide-controls output { white-space: nowrap; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .course-slide { padding: 24px 20px; min-height: 50vh; }
+  .course-slide ul { padding-left: 22px; }
+  .slide-controls { gap: 10px; }
+  .slide-controls label { display: none; }
+  .slide-controls select { width: 100%; flex-basis: 65%; order: 2; }
+  .notes-demo { padding: 14px; }
+  .downloads { gap: 16px; }
+}
+@media print {
+  :root { color: black; background: white; }
+  main { max-width: none; padding: 0; }
+  nav, .print-button, #presentation-status { display: none !important; }
+  .course-slide, .course-slide[hidden] { display: block !important; min-height: 0; margin: 0; padding: 24px; break-after: page; border: 0; }
+  .notes-page { break-inside: auto; }
+  .notes h2, .notes h3, .notes h4 { break-after: avoid; }
+  .notes-demo { background: white; }
+  a { color: black; }
+}
+
+.presentation .slide-controls{position:sticky;bottom:0;z-index:5;background:var(--paper,#fffef9);padding:8px 0}
+.presentation .course-slide{scroll-margin-bottom:90px}
+@media(max-width:700px){.presentation .slide-controls{gap:6px}.presentation .slide-controls :is(button,select){min-height:40px}.presentation .slide-controls select{max-width:100%}}
+
+.rehearsing .presentation{padding-top:6px}
+.rehearsing .course-slide{margin-top:0}
+.rehearsing .presentation #presentation-status:empty{display:none}

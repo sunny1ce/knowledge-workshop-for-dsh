@@ -1,0 +1,22 @@
+.subject-filter{display:flex;align-items:center;gap:5px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid #d6dfeb;min-width:0;flex-shrink:0}
+.subject-filter select{width:100%;min-width:0;flex:1;padding:7px 5px;border:1px solid #c6d1df;border-radius:7px;background:#fff;color:inherit;font-size:11px}
+.subject-filter .quiet{flex-shrink:0;font-size:11px;padding:6px 3px}
+#subject-dialog select,#course-dialog #subject-new,#manage-dialog #subject-course{display:block;width:100%;min-width:0;border:1px solid #c6d1df;border-radius:8px;background:#fff;color:inherit;padding:9px 10px;margin-top:7px}
+#subject-dialog label,.subject-course-assignment label{display:block;font-size:12px;font-weight:600;margin-top:16px}
+.subject-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.subject-course-assignment{padding-bottom:16px;margin-bottom:12px;border-bottom:1px solid #dce3ec}
+.subject-course-assignment button{margin-top:8px}
+#subject-organize{margin-top:20px}
+#subject-organization-result,#subject-assignment-reason{font-size:12px;line-height:1.7;color:#536174;overflow-wrap:anywhere;margin-top:8px}
+#subject-organization-result ul{padding-left:18px}
+.course-subject{display:block;font-size:10px;color:#65758a;margin-top:4px}
+@media(max-width:760px){.subject-filter{grid-column:1/-1;margin:0;padding:0;border:0;gap:8px}.subject-filter select{padding:4px 6px;font-size:10px}.subject-filter .quiet{font-size:10px;padding:3px 4px}body.focus-site[data-focus-view=preparation] .workspace{grid-template-rows:auto minmax(0,1fr)}body.focus-site .library .subject-filter{width:100%}}
+@media(max-width:560px){
+ body .library{height:auto;min-height:0;grid-template-rows:auto auto auto;row-gap:3px}
+ body .library-heading{grid-column:1;grid-row:1}
+ body .library #course-list{grid-column:2;grid-row:1;width:100%;min-width:0}
+ body .library .library-tools{grid-column:1/-1;grid-row:2}
+ body .library .subject-filter{grid-column:1/-1;grid-row:3}
+ body:not(.focus-site):not(.preview-mode) .workspace{grid-template-rows:auto minmax(0,1fr)}
+ body:not(.focus-site).preview-mode .workspace{grid-template-rows:auto auto minmax(0,1fr)}
+}

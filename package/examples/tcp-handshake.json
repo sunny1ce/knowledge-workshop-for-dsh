@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "tcp-handshake",
+  "title": "TCP 三次握手与丢包重传",
+  "audience": "网络空间安全专业本科生",
+  "prerequisites": "了解 TCP/IP 分层与客户端、服务器概念。",
+  "durationMinutes": 30,
+  "objectives": [
+    "按时序解释 SYN、SYN/ACK 和 ACK 的作用",
+    "计算 SYN 消耗一个序号后的确认号",
+    "解释确认报文丢失后的两端状态及重传过程"
+  ],
+  "slides": [
+    {
+      "id": "question", "kind": "intro", "title": "为什么建立连接需要双方确认？", "minutes": 4,
+      "bullets": ["客户端希望建立连接，服务端正在监听", "双方各自选择初始序号", "预测：收到 SYN/ACK 后，两端都已建立连接吗？"],
+      "notes": "让学生区分单个端点的状态与双方都完成连接建立。本课采用理想化的单连接时序，先忽略网络延迟差异。"
+    },
+    {
+      "id": "normal", "kind": "demo", "title": "逐步查看正常握手", "minutes": 8, "demoId": "tcp-handshake",
+      "bullets": ["每次发送一份报文，观察两端状态", "点选时序中的报文，检查 SEQ、ACK 和标志", "SYN 占用一个序号，纯 ACK 不消耗序号"],
+      "notes": "客户端初始序号1000，服务器7000。SYN的SEQ为1000；SYN/ACK的SEQ为7000、ACK为1001；最后ACK的SEQ为1001、ACK为7001。第二份报文到达后客户端已建立连接，服务端仍等待最终确认。"
+    },
+    {
+      "id": "loss", "kind": "demo", "title": "第三次 ACK 丢失后会怎样？", "minutes": 10, "demoId": "tcp-handshake",
+      "bullets": ["选择“第三次 ACK 丢失”后逐步发送", "客户端 ESTABLISHED，服务端保持 SYN-RECEIVED", "服务端超时重传 SYN/ACK，客户端再次确认"],
+      "notes": "本课演示没有携带数据的握手恢复。服务端重传SYN/ACK，客户端再次发送ACK。实际协议还可通过后续携带确认的数据段完成处理。第二次报文丢失的场景假设服务端计时器先到期，实际由计时与网络决定重传先后。"
+    },
+    {
+      "id": "sequence", "kind": "demo", "title": "把初始序号改到边界", "minutes": 4, "demoId": "tcp-handshake",
+      "bullets": ["将客户端初始序号设为4294967295", "观察确认号按32位无符号序号空间回绕为0", "再次检查最终ACK使用的序号"],
+      "notes": "序号加法模2^32计算。SYN的序号4294967295加1得到0。本演示仅讲连接建立，窗口、数据传输、拥塞与关闭流程留待后续课程。"
+    },
+    {
+      "id": "quiz", "kind": "quiz", "title": "解释状态，而不只背诵三次", "minutes": 4,
+      "bullets": ["为什么第三次报文的SEQ是客户端初始序号加1？", "第三次ACK丢失时两端状态有什么差别？", "纯ACK的重传会继续推进SEQ吗？"],
+      "notes": "答案：SYN占用一个序号；客户端已建立连接、服务端等待确认；没有数据的纯ACK不消耗序号。本课最终ACK因服务端SYN/ACK重传而重新发送。"
+    }
+  ],
+  "demos": [{
+    "id": "tcp-handshake",
+    "type": "html",
+    "title": "TCP 报文时序实验台",
+    "htmlFile": "demos/tcp-handshake.html",
+    "steps": ["选择正常握手，点击下一步，观察报文与两端状态。", "选择第三次ACK丢失，走到超时和重传，解释恢复过程。", "把客户端ISN改成4294967295，检查回绕后的确认号。", "点击复位，或拖动步骤滑块回放。"],
+    "expectedResult": "正常握手后双方进入ESTABLISHED；第三次ACK丢失后服务端等待确认，重传SYN/ACK后得到再次确认；32位序号加1会回绕。",
+    "explanation": "可修改的初始序号参与真实的模2^32运算。每一步对应一份报文或一个超时事件，两端状态与报文一起更新。丢失第二次报文的场景假设服务端计时器先到期。"
+  }]
+}

@@ -1,0 +1,9 @@
+{
+ "schemaVersion":1,"id":"graph-network-course","title":"从文字说明到真实网络关系图","audience":"网络空间安全学院本科生","prerequisites":"计算机网络基础","durationMinutes":15,
+ "objectives":["区分节点、连接关系与消息顺序","沿明确的拓扑解释分组传递路径"],
+ "slides":[
+  {"id":"topology","title":"主机通过网关连接不同网络","kind":"content","minutes":5,"bullets":["连线表示可达关系，不代表已经建立会话"],"notes":"先识别图中三个对象，再沿主机A、网关、主机B追踪路径。图只表示本课给定拓扑，路由和策略需要另外验证。","visual":{"type":"graph","nodes":[{"id":"host-a","label":"主机 A"},{"id":"gateway","label":"网关"},{"id":"host-b","label":"主机 B"}],"edges":[{"from":"host-a","to":"gateway","label":"本地链路","directed":false},{"from":"gateway","to":"host-b","label":"目标链路","directed":false}]}},
+  {"id":"tree","title":"树结构由父子关系构成","kind":"content","minutes":5,"bullets":["箭头表达父节点到子节点的关系，布局位置不等于遍历顺序"],"notes":"把树看成有向无环图的特例。请学生先辨认父子关系，再讨论遍历顺序，避免把沿图形位置阅读当成中序遍历。","visual":{"type":"graph","nodes":[{"id":"root","label":"根节点"},{"id":"left","label":"左子节点"},{"id":"right","label":"右子节点"},{"id":"leaf","label":"叶节点"}],"edges":[{"from":"root","to":"left","label":"左子树"},{"from":"root","to":"right","label":"右子树"},{"from":"left","to":"leaf","label":"子节点"}]}},
+  {"id":"dependency","title":"处理任务先满足前置依赖","kind":"summary","minutes":5,"bullets":["图中方向与本课约定一致：前置条件指向后续任务"],"notes":"这里展示有向依赖，不是时间轴。相同层级的任务可以有并行机会，是否能并行还需要核对实际资源约束。","visual":{"type":"graph","nodes":[{"id":"input","label":"输入数据"},{"id":"validate","label":"校验"},{"id":"compute","label":"计算"},{"id":"output","label":"输出"}],"edges":[{"from":"input","to":"validate","label":"检查格式"},{"from":"validate","to":"compute","label":"数据有效"},{"from":"compute","to":"output","label":"生成结果"}]}}
+ ],"demos":[]
+}

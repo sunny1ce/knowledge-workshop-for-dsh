@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>连接是怎样建立的 · TCP 报文时序实验台</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192e48; --muted: #52677d; --paper: #f0f4f8;
+      --blue: #225ec7; --blue-soft: #e9f0ff; --orange: #ad531d;
+      --green: #176d58; --line: #d4deea; --white: #fff; --red: #ad302f;
+      font: 16px/1.6 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      color: var(--ink); background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .42; cursor: default; }
+    :focus-visible { outline: 3px solid #df9635; outline-offset: 3px; }
+    .top { background: #192e48; color: #fff; padding: 16px max(24px, calc((100vw - 1376px)/2)); display: flex; justify-content: space-between; gap: 20px; }
+    .top span:last-child { color: #bdcde0; font-size: 14px; }
+    main { max-width: 1424px; padding: 32px 24px 48px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
+    h1 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.3; letter-spacing: -.035em; margin: 0 0 10px; }
+    header p { color: var(--muted); margin: 0; max-width: 740px; }
+    .question { font-size: 14px; padding-left: 18px; border-left: 3px solid var(--orange); max-width: 270px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 24px; align-items: start; }
+    .trace { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .trace-head { padding: 22px 26px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 18px; margin: 0; }
+    .muted { color: var(--muted); }
+    .trace-head span { font-size: 13px; }
+    .endpoints { display: flex; justify-content: space-between; padding: 22px 32px 18px; }
+    .endpoint { display: flex; gap: 12px; align-items: center; }
+    .machine { height: 35px; width: 42px; border: 2px solid currentColor; border-radius: 4px; position: relative; color: var(--blue); }
+    .machine:after { content: ""; position: absolute; left: 9px; right: 9px; bottom: -7px; border-bottom: 2px solid currentColor; }
+    .server-machine { color: var(--green); border-radius: 3px; height: 39px; width: 30px; }
+    .server-machine:after { left: 5px; right: 5px; top: 8px; bottom: auto; border-color: currentColor; }
+    .endpoint strong { font-size: 16px; display: block; }
+    .state { font: 12px/1.8 Consolas, monospace; color: var(--blue); }
+    #server-state { color: var(--green); }
+    .diagram-scroll { overflow-x: auto; }
+    .diagram { min-width: 520px; min-height: 340px; position: relative; padding: 6px 0 20px; background: repeating-linear-gradient(0deg, transparent 0 27px, #f5f7fa 27px 28px); }
+    .diagram:before, .diagram:after { content: ""; position: absolute; top: 0; bottom: 10px; border-left: 1px dashed #94a9c0; pointer-events: none; }
+    .diagram:before { left: 13%; }
+    .diagram:after { right: 13%; }
+    .event { position: relative; display: block; width: 100%; min-height: 83px; padding: 7px 0; border: 0; background: transparent; text-align: center; color: var(--ink); }
+    .event:not(.seen) { opacity: .28; }
+    .event[aria-current="step"] { background: #eaf1fc; }
+    .event:hover { background: #f1f5fc; }
+    .event small { display: block; font-size: 12px; color: var(--muted); margin: 6px 0 2px; }
+    .event-label { font: 600 14px/1.4 Consolas, "Microsoft YaHei", monospace; background: white; padding: 0 10px; position: relative; z-index: 1; }
+    .arrow { display: block; position: relative; width: 74%; height: 2px; margin: 10px 13% 0; background: var(--blue); }
+    .arrow:after { content: ""; position: absolute; right: 0; top: -4px; border-left: 9px solid var(--blue); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+    .from-server .arrow { background: var(--green); }
+    .from-server .arrow:after { right: auto; left: 0; border-left: 0; border-right: 9px solid var(--green); }
+    .lost .arrow { background: repeating-linear-gradient(90deg, var(--red) 0 7px, transparent 7px 12px); width: 40%; }
+    .lost.from-server .arrow { margin-left: 47%; }
+    .lost.from-server .arrow:after { border-right-color: var(--red); }
+    .lost:not(.from-server) .arrow:after { border-left-color: var(--red); }
+    .lost .event-label { color: var(--red); }
+    .timer { min-height: 55px; color: var(--orange); }
+    .timer .event-label { font: 13px/1.5 "Microsoft YaHei", sans-serif; background: #fff5e9; padding: 5px 12px; border-radius: 4px; }
+    .transport { padding: 18px 24px; border-top: 1px solid var(--line); background: #fbfcfe; }
+    .buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .buttons button { border: 1px solid #b7c8dd; color: var(--ink); background: white; border-radius: 5px; padding: 9px 15px; min-height: 44px; }
+    .buttons .primary { background: var(--blue); border-color: var(--blue); color: white; min-width: 94px; }
+    .playback { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+    .playback input { width: 100%; min-width: 0; accent-color: var(--blue); }
+    #counter { white-space: nowrap; font: 13px Consolas, monospace; color: var(--muted); }
+    .settings, .inspector { background: white; padding: 22px; border: 1px solid var(--line); border-radius: 8px; }
+    .inspector { margin-top: 20px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 15px 0 6px; }
+    select, input[type=number] { display: block; width: 100%; min-width: 0; background: #fff; color: var(--ink); border: 1px solid #adbed2; border-radius: 4px; padding: 8px 10px; min-height: 42px; }
+    .isns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .isns input { font: 14px/1.6 Consolas, monospace; padding: 8px; }
+    .error { color: var(--red); font-size: 13px; margin-bottom: 0; }
+    [hidden] { display: none !important; }
+    .flag { display: inline-block; font: 600 13px/1.5 Consolas, monospace; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 3px; margin: 18px 0 5px; }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-size: 14px; margin: 12px 0; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-family: Consolas, monospace; overflow-wrap: anywhere; }
+    .explanation { font-size: 14px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+    .lesson { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+    .lesson h2 { font-size: 16px; }
+    .lesson p { color: var(--muted); font-size: 14px; margin: 8px 0; }
+    .lesson strong { color: var(--ink); }
+    #status { margin: 0; padding: 16px 24px; border-top: 1px solid var(--line); color: var(--ink); font-size: 14px; min-height: 76px; }
+    footer { color: var(--muted); border-top: 1px solid var(--line); margin-top: 24px; padding-top: 18px; font-size: 12px; }
+    .event[aria-current="step"] .arrow { animation: arriving .4s ease-out; transform-origin: left; }
+    .from-server[aria-current="step"] .arrow { transform-origin: right; }
+    @keyframes arriving { from { transform: scaleX(.1); } to { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      aside { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .inspector { margin: 0; }
+      .question { display: none; }
+    }
+    @media (max-width: 600px) {
+      main { padding: 24px 14px; } .top { padding: 14px; }
+      .top span:last-child { display: none; } header { margin-bottom: 20px; }
+      aside, .lesson { grid-template-columns: 1fr; }
+      .endpoints { padding: 20px 16px; }
+      .machine { display: none; } .endpoint strong { font-size: 14px; }
+      .state { font-size: 11px; } .transport { padding: 16px; }
+      .trace-head { padding: 18px 16px; }
+      .buttons button { padding: 9px 12px; } .buttons { gap: 6px; }
+      .diagram { min-width: 0; }
+      .event-label { font-size: 12px; }
+      .event small { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="实验名称"><strong>网络协议课堂</strong><span>TCP 连接建立 · 报文时序实验台</span></nav>
+  <main>
+    <header><div><h1>连接是怎样建立的</h1><p>追踪每一份报文，观察序号与两端状态。让一次丢包，检验你对握手的理解。</p></div>
+      <p class="question">想一想<br>第三次 ACK 丢失后，哪一端还在等待？</p></header>
+    <div class="workspace">
+      <section class="trace" aria-labelledby="trace-title">
+        <div class="trace-head"><h2 id="trace-title">报文时序</h2><span>点击报文查看，拖动进度回放</span></div>
+        <div class="endpoints">
+          <div class="endpoint"><div class="machine" aria-hidden="true"></div><div><strong>客户端</strong><div id="client-state" class="state">CLOSED</div></div></div>
+          <div class="endpoint"><div><strong>服务器</strong><div id="server-state" class="state">LISTEN</div></div><div class="machine server-machine" aria-hidden="true"></div></div>
+        </div>
+        <div class="diagram-scroll"><div class="diagram" id="diagram" aria-label="从上到下的报文与超时事件"></div></div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div class="transport">
+          <div class="buttons">
+            <button id="prev">上一步</button><button id="play">播放</button><button id="next" class="primary">下一步</button><button id="reset">复位</button>
+          </div>
+          <div class="playback"><label for="progress" class="muted" style="margin:0;white-space:nowrap">步骤</label><input id="progress" type="range" min="0" max="3" value="0"><output id="counter" for="progress">0 / 3</output></div>
+        </div>
+      </section>
+      <aside>
+        <section class="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">设置一次连接</h2>
+          <label for="scenario">课堂场景</label><select id="scenario">
+            <option value="normal">正常三次握手</option><option value="loss-synack">第二次 SYN/ACK 丢失</option><option value="loss-ack">第三次 ACK 丢失</option>
+          </select>
+          <div class="isns">
+            <div><label for="client-isn">客户端初始序号</label><input type="number" id="client-isn" value="1000" min="0" max="4294967295" step="1"></div>
+            <div><label for="server-isn">服务端初始序号</label><input type="number" id="server-isn" value="7000" min="0" max="4294967295" step="1"></div>
+          </div>
+          <p class="error" id="input-error" role="alert" hidden></p>
+          <label for="speed">播放节奏</label><select id="speed"><option value="1600">讲解 · 每步 1.6 秒</option><option value="900">快速 · 每步 0.9 秒</option><option value="3000">观察 · 每步 3 秒</option></select>
+          <p class="muted" style="font-size:12px;margin-bottom:0">修改参数会回到起点。左右方向键可前后步进，空格可播放与暂停。</p>
+        </section>
+        <section class="inspector" aria-labelledby="packet-title">
+          <h2 id="packet-title">报文检查</h2><span id="packet-flags" class="flag">等待报文</span>
+          <dl><dt>方向</dt><dd id="direction">—</dd><dt>SEQ</dt><dd id="seq">—</dd><dt>ACK</dt><dd id="ack">—</dd><dt>数据长度</dt><dd id="length">—</dd><dt>消耗序号</dt><dd id="consumed">—</dd></dl>
+          <p id="packet-note" class="explanation">从第一份 SYN 开始，检查每个值来自哪里。</p>
+        </section>
+      </aside>
+    </div>
+    <section class="lesson">
+      <div><h2>看懂序号</h2><p><strong>SYN 占用一个序号。</strong>确认号表示下一份期望收到的序号。因此，初始序号为 1000 的 SYN，对应确认号为 1001。纯 ACK 的数据长度为 0，也不消耗序号。</p></div>
+      <div><h2>看懂重传</h2><p id="assumption">网络交付正常。状态显示为当前报文交付完成后的两端状态。</p></div>
+    </section>
+    <footer>课堂模型按离散事件展示单连接握手，重传超时以一个事件表示。序号按模 2³² 计算。数据传输、窗口、拥塞控制与连接关闭在后续课程展开。所有计算在本地完成。</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const byId = id => document.getElementById(id);
+      const initial = () => ({ client: 'CLOSED', server: 'LISTEN' });
+      const nextSequence = value => (value + 1) % 4294967296;
+
+      function buildTrace(client, server, scenario) {
+        const trace = [];
+        const state = initial();
+        function packet(from, flags, seq, ack, lost, note, retransmission = false) {
+          trace.push({ kind: 'packet', from, flags, seq, ack, lost, note, retransmission, state: { ...state } });
+        }
+        function timeout() {
+          trace.push({
+            kind: 'timer', note: '服务端仍未收到最终确认，重传计时器到期。',
+            state: { ...state }
+          });
+        }
+        state.client = 'SYN-SENT';
+        state.server = 'SYN-RECEIVED';
+        packet('client', 'SYN', client, null, false, '客户端发起连接。服务端收到 SYN，记录客户端初始序号，进入 SYN-RECEIVED。');
+        if (scenario === 'loss-synack') {
+          packet('server', 'SYN / ACK', server, nextSequence(client), true,
+            'SYN/ACK 在途中丢失，客户端仍在 SYN-SENT；服务端等待最终确认。');
+          timeout();
+          state.client = 'ESTABLISHED';
+          packet('server', 'SYN / ACK', server, nextSequence(client), false,
+            '服务端重传相同的 SYN/ACK。客户端收到后进入 ESTABLISHED，准备最终确认。', true);
+        } else {
+          state.client = 'ESTABLISHED';
+          packet('server', 'SYN / ACK', server, nextSequence(client), false,
+            '客户端收到服务端的初始序号及对自己 SYN 的确认，进入 ESTABLISHED。服务端仍在等待。');
+        }
+        if (scenario === 'loss-ack') {
+          packet('client', 'ACK', nextSequence(client), nextSequence(server), true,
+            '最终 ACK 丢失。客户端已建立连接；服务端尚未收到确认，保持 SYN-RECEIVED。');
+          timeout();
+          packet('server', 'SYN / ACK', server, nextSequence(client), false,
+            '服务端重传 SYN/ACK。客户端已在 ESTABLISHED，收到后再次发送确认。', true);
+        }
+        state.server = 'ESTABLISHED';
+        packet('client', 'ACK', nextSequence(client), nextSequence(server), false,
+          '服务端收到最终 ACK，进入 ESTABLISHED。双方完成连接建立，纯 ACK 不消耗序号。',
+          scenario === 'loss-ack');
+        return trace;
+      }
+
+      let trace = [];
+      let position = 0;
+      let timer = null;
+      let valid = true;
+      let config = { client: 1000, server: 7000, scenario: 'normal' };
+
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        byId('play').textContent = '播放';
+      }
+
+      function render() {
+        const event = trace[position - 1];
+        const state = event ? event.state : initial();
+        byId('client-state').textContent = state.client;
+        byId('server-state').textContent = state.server;
+        byId('progress').value = position;
+        byId('progress').max = trace.length;
+        byId('progress').disabled = !valid;
+        byId('counter').textContent = position + ' / ' + trace.length;
+        byId('prev').disabled = !valid || position === 0;
+        byId('next').disabled = !valid || position === trace.length;
+        byId('play').disabled = !valid;
+        byId('status').textContent = event ? event.note : '服务端处于 LISTEN，客户端尚未发起连接。点击“下一步”发送 SYN。';
+        const packet = event?.kind === 'packet' ? event : null;
+        byId('packet-flags').textContent = event?.kind === 'timer' ? '重传计时器到期' : packet ? packet.flags + (packet.lost ? ' · 丢失' : packet.retransmission ? ' · 再次发送' : '') : '等待报文';
+        byId('direction').textContent = packet ? packet.from === 'client' ? '客户端 → 服务端' : '服务端 → 客户端' : '—';
+        byId('seq').textContent = packet ? packet.seq : '—';
+        byId('ack').textContent = packet ? packet.ack === null ? '未置 ACK 标志' : packet.ack : '—';
+        byId('length').textContent = packet ? '0 字节' : '—';
+        byId('consumed').textContent = packet ? packet.flags.includes('SYN') ? '1（SYN）' : '0（纯 ACK）' : '—';
+        byId('packet-note').textContent = packet
+          ? packet.flags.includes('SYN') ? '本次 SYN 使用初始序号。再次发送相同 SYN 时沿用这个序号，确认号按模 2³² 加一。' : '双方的 SYN 都已各占用一个序号，最终 ACK 使用各自的初始序号加一。'
+          : event ? '重传定时器用于驱动等待中的端点重新发送未获确认的报文。' : '从第一份 SYN 开始，检查每个值来自哪里。';
+        byId('diagram').replaceChildren(...trace.map((item, index) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'event' + (index < position ? ' seen' : '') +
+            (item.kind === 'timer' ? ' timer' : '') +
+            (item.from === 'server' ? ' from-server' : '') + (item.lost ? ' lost' : '');
+          row.disabled = !valid;
+          if (index === position - 1) row.setAttribute('aria-current', 'step');
+          const label = document.createElement('span');
+          label.className = 'event-label';
+          label.textContent = item.kind === 'timer' ? '等待 → 服务端重传超时'
+            : item.flags + (item.lost ? ' · 途中丢失' : item.retransmission ? ' · 再次发送' : '');
+          row.append(label);
+          if (item.kind === 'packet') {
+            const details = document.createElement('small');
+            details.textContent = 'SEQ=' + item.seq + (item.ack === null ? '' : '   ACK=' + item.ack);
+            const arrow = document.createElement('span');
+            arrow.className = 'arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            row.append(details, arrow);
+          }
+          row.addEventListener('click', () => goto(index + 1));
+          return row;
+        }));
+      }
+
+      function goto(value) {
+        stop();
+        position = Math.max(0, Math.min(trace.length, value));
+        render();
+      }
+
+      function configure() {
+        stop();
+        const inputClient = byId('client-isn');
+        const inputServer = byId('server-isn');
+        const isSequence = input => /^\d+$/.test(input.value) && Number(input.value) <= 4294967295;
+        valid = isSequence(inputClient) && isSequence(inputServer);
+        inputClient.setAttribute('aria-invalid', String(!isSequence(inputClient)));
+        inputServer.setAttribute('aria-invalid', String(!isSequence(inputServer)));
+        byId('input-error').hidden = valid;
+        byId('input-error').textContent = valid ? '' : '初始序号应为 0 到 4294967295 之间的整数。请修正后继续。';
+        if (!valid) { render(); return; }
+        config = { client: Number(inputClient.value), server: Number(inputServer.value), scenario: byId('scenario').value };
+        position = 0;
+        trace = buildTrace(config.client, config.server, config.scenario);
+        const assumptions = {
+          normal: '网络交付正常。状态显示为当前报文交付完成后的两端状态。',
+          'loss-synack': '本次只丢失首次 SYN/ACK，假设服务端重传计时器先到期。实际重传先后取决于两端计时器与网络，客户端也可能先重传 SYN。',
+          'loss-ack': '本次只丢失首次最终 ACK，暂不发送应用数据。服务端超时重传 SYN/ACK，客户端再次确认；后续数据段也可能携带确认。'
+        };
+        byId('assumption').textContent = assumptions[config.scenario];
+        render();
+      }
+
+      byId('next').addEventListener('click', () => goto(position + 1));
+      byId('prev').addEventListener('click', () => goto(position - 1));
+      byId('reset').addEventListener('click', configure);
+      byId('progress').addEventListener('input', event => goto(Number(event.target.value)));
+      byId('scenario').addEventListener('change', configure);
+      for (const id of ['client-isn', 'server-isn']) byId(id).addEventListener('input', configure);
+      byId('speed').addEventListener('change', stop);
+      byId('play').addEventListener('click', () => {
+        if (timer) { stop(); return; }
+        if (position === trace.length) position = 0;
+        byId('play').textContent = '暂停';
+        render();
+        timer = setInterval(() => {
+          position += 1;
+          if (position >= trace.length) stop();
+          render();
+        }, Number(byId('speed').value));
+      });
+      document.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || !valid) return;
+        if (event.target.closest('input,select,textarea,button,a,[contenteditable]')) return;
+        if (event.key === 'ArrowRight') { event.preventDefault(); goto(position + 1); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); goto(position - 1); }
+        if (event.code === 'Space') { event.preventDefault(); byId('play').click(); }
+      });
+      configure();
+      Object.defineProperty(window, 'TCPClassroom', {
+        value: Object.freeze({
+          snapshot: () => structuredClone({
+            config, position, playing: timer !== null, valid,
+            current: trace[position - 1] || null,
+            state: trace[position - 1]?.state || initial()
+          })
+        })
+      });
+    })();
+  </script>
+</body>
+</html>

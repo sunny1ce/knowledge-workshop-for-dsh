@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>协议封装 · 四层拆解台</title>
+<style>
+:root { font-family: system-ui, "Microsoft YaHei", sans-serif; color: #202f3e; background: #eef1f3; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; font-size: 18px; line-height: 1.6; }
+main { max-width: 1120px; margin: auto; }
+h1 { font-size: 36px; margin: 0; }
+.intro { color: #526271; margin: 8px 0 24px; }
+.controls { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; background: white; border-radius: 10px; }
+label { display: block; font-weight: 650; }
+input[type=number] { width: 150px; padding: 8px; font: inherit; }
+input[type=range] { display: block; width: 210px; margin-top: 14px; }
+button { font: inherit; padding: 8px 16px; border: 1px solid #294b70; border-radius: 5px; background: white; color: #294b70; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #b95800; outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 10px; }
+#error { color: #a02d3b; min-height: 28px; font-size: 15px; }
+#status { font-weight: 650; min-height: 32px; }
+.workspace { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; margin-top: 16px; }
+.stage { perspective: 1200px; height: 520px; background: #dfe6eb; border-radius: 12px; overflow: hidden; position: relative; }
+.stack { position: absolute; inset: 65px 0 0; transform-style: preserve-3d; transform-origin: 50% 50%; }
+.layer { position: absolute; left: 8%; width: 84%; height: 76px; padding: 7px 16px; border: 2px solid var(--color); border-left: 8px solid var(--color); border-radius: 5px; background: var(--surface); box-shadow: 0 9px 0 var(--color), 0 13px 18px #24313b24; }
+.layer strong { font-size: 19px; }
+.layer span { float: right; font-size: 14px; font-weight: 650; }
+.layer p { margin: 0; font-size: 15px; }
+.layer.inactive { border-style: dashed; background: #f5f6f7; box-shadow: 0 5px 0 #aeb7be; color: #58626c; }
+.application { --color: #785aa3; --surface: #f0eaf8; top: 0; }
+.tcp { --color: #297b89; --surface: #e8f5f5; top: 104px; }
+.ip { --color: #3966a0; --surface: #eaf1fb; top: 208px; }
+.ethernet { --color: #9b6726; --surface: #fff3df; top: 312px; }
+.stage-caption { position: absolute; bottom: 12px; left: 18px; font-size: 14px; }
+.ledger { background: white; padding: 22px; border-radius: 10px; }
+.ledger h2 { font-size: 23px; margin: 0 0 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 17px; }
+th, td { text-align: left; padding: 9px 0; border-bottom: 1px solid #d5dde2; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.explanation { font-size: 16px; }
+footer { margin-top: 20px; font-size: 15px; color: #445767; }
+@media (max-width: 760px) { .workspace { grid-template-columns: 1fr; } }
+@media (max-width: 450px) { body { padding: 16px; } h1 { font-size: 29px; } .controls { padding: 15px; gap: 14px; } input[type=range] { width: 245px; } .stage { height: 500px; } .layer { left: 5%; width: 90%; padding: 7px 8px; } .layer strong { font-size: 16px; } .layer span { font-size: 12px; } .layer p { font-size: 12px; } }
+@supports not (perspective: 1px) { .stage { height: 530px; } .stack { transform: none !important; } .layer { transform: none !important; } .stage-caption::after { content: " · 当前为平面呈现"; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>协议封装 · 四层拆解台</h1>
+  <p class="intro">逐层添加协议开销，再反向拆解；深度表示层次，块的大小不代表字节比例。</p>
+  <div class="controls">
+    <div><label for="payload">应用负载 / B</label><input id="payload" type="number" min="0" max="1460" step="1" value="100" aria-describedby="error"><div id="error" role="alert"></div></div>
+    <div><label for="spacing">展开间距 <output id="spacing-value">28</output>px</label><input id="spacing" type="range" min="0" max="55" value="28"></div>
+    <div><label for="angle">视角 <output id="angle-value">22</output>°</label><input id="angle" type="range" min="0" max="40" value="22"></div>
+  </div>
+  <div class="actions"><button id="encapsulate">封装一步 ↓</button><button id="decapsulate">解封一步 ↑</button><button id="reset">复位</button></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="workspace">
+    <section class="stage" aria-label="CSS 三维协议层">
+      <div class="stack" id="stack">
+        <div class="layer application" id="layer-0"><strong>应用负载</strong><span></span><p></p></div>
+        <div class="layer tcp" id="layer-1"><strong>TCP</strong><span></span><p></p></div>
+        <div class="layer ip" id="layer-2"><strong>IPv4</strong><span></span><p></p></div>
+        <div class="layer ethernet" id="layer-3"><strong>Ethernet II</strong><span></span><p></p></div>
+      </div>
+      <div class="stage-caption">CSS perspective / rotateX / translateZ</div>
+    </section>
+    <section class="ledger">
+      <h2>本次长度账本</h2>
+      <table><thead><tr><th>封装结果</th><th>字节</th></tr></thead><tbody>
+        <tr><td>应用负载</td><td id="app-bytes"></td></tr>
+        <tr><td>TCP 段</td><td id="tcp-bytes"></td></tr>
+        <tr><td>IPv4 包</td><td id="ip-bytes"></td></tr>
+        <tr><td>Ethernet II 帧</td><td id="ethernet-bytes"></td></tr>
+      </tbody></table>
+      <p id="padding" class="explanation"></p>
+      <p id="formula" class="explanation"></p>
+      <p class="explanation">实线为已包含的层，虚线为尚未包含的层。解封一步移除当前最外层，保留里面的数据；账本展示同一负载在各层的计算值。</p>
+    </section>
+  </div>
+  <footer><strong>课堂操作：</strong>保留100B，连续封装三步至158B，再解封；改为0B观察6B填充；改为1460B观察1518B；复位恢复100B。<br><strong>计算范围：</strong>TCP无选项20B，IPv4无选项20B；Ethernet II头14B、FCS 4B，最小载荷46B。不含前导码、帧间隙或VLAN；填充属于以太网，不增加IPv4总长度。本页只计算长度和封装状态，不生成真实报文或FCS。</footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const layerNames = ['应用负载', 'TCP 段', 'IPv4 包', 'Ethernet II 帧'];
+let step = 0;
+let payload = 100;
+
+function lengths(bytes) {
+  const tcp = bytes + 20;
+  const ip = tcp + 20;
+  const padding = Math.max(0, 46 - ip);
+  return { app: bytes, tcp, ip, padding, ethernet: 14 + ip + padding + 4 };
+}
+
+function updateView() {
+  const spacing = Number(byId('spacing').value);
+  const angle = Number(byId('angle').value);
+  byId('spacing-value').textContent = spacing;
+  byId('angle-value').textContent = angle;
+  byId('stack').style.transform = `rotateX(${angle}deg)`;
+  for (let i = 0; i < 4; i++) {
+    byId('layer-' + i).style.transform = `translateZ(${(3 - i) * spacing}px)`;
+  }
+}
+
+function render() {
+  const valid = payload !== null;
+  const values = valid ? lengths(payload) : null;
+  const sizes = valid ? [values.app, values.tcp, values.ip, values.ethernet] : [];
+  const descriptions = valid ? [
+    `原始数据 ${payload}B`,
+    `TCP头20B + 应用${payload}B = ${values.tcp}B`,
+    `IPv4头20B + TCP段${values.tcp}B = ${values.ip}B`,
+    `头14B + IP${values.ip}B + 填充${values.padding}B + FCS4B = ${values.ethernet}B`
+  ] : [];
+  for (let i = 0; i < 4; i++) {
+    const layer = byId('layer-' + i);
+    layer.classList.toggle('inactive', !valid || i > step);
+    layer.querySelector('span').textContent = !valid ? '等待有效输入' : i === step ? '当前最外层' : i < step ? '已包含' : '未包含';
+    layer.querySelector('p').textContent = valid ? descriptions[i] : '输入0–1460的整数负载。';
+    layer.dataset.included = String(valid && i <= step);
+  }
+  for (const name of ['app', 'tcp', 'ip', 'ethernet']) {
+    byId(name + '-bytes').textContent = valid ? values[name] + ' B' : '—';
+  }
+  byId('padding').textContent = valid ? `以太网填充 = max(0, 46 − ${values.ip}) = ${values.padding} B。` : '等待有效负载。';
+  byId('formula').textContent = valid ? `帧长 = 14 + max(46, ${values.ip}) + 4 = ${values.ethernet} B。` : '';
+  byId('status').textContent = valid ? `第${step + 1}/4阶段 · 当前${layerNames[step]}：${sizes[step]} B` : '参数无效，旧结果已清除。';
+  byId('encapsulate').disabled = !valid || step === 3;
+  byId('decapsulate').disabled = !valid || step === 0;
+  updateView();
+}
+
+byId('payload').addEventListener('input', () => {
+  const raw = byId('payload').value.trim();
+  const valid = /^\d+$/.test(raw) && Number(raw) <= 1460;
+  payload = valid ? Number(raw) : null;
+  byId('error').textContent = valid ? '' : '请输入0–1460之间的整数。';
+  byId('payload').setAttribute('aria-invalid', String(!valid));
+  render();
+});
+byId('spacing').addEventListener('input', updateView);
+byId('angle').addEventListener('input', updateView);
+byId('encapsulate').onclick = () => { if (payload !== null && step < 3) step++; render(); };
+byId('decapsulate').onclick = () => { if (payload !== null && step > 0) step--; render(); };
+byId('reset').onclick = () => {
+  payload = 100; step = 0;
+  byId('payload').value = '100'; byId('spacing').value = '28'; byId('angle').value = '22';
+  byId('error').textContent = ''; byId('payload').setAttribute('aria-invalid', 'false');
+  render();
+};
+Object.defineProperty(window, 'layerDebug', { value: Object.freeze({
+  lengths,
+  get state() { return Object.freeze({ step, payload, values: payload === null ? null : Object.freeze(lengths(payload)) }); }
+}), writable: false });
+render();
+</script>
+</body>
+</html>

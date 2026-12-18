@@ -1,0 +1,114 @@
+{
+  "title": "最小权限与三道访问检查",
+  "audience": "网络空间安全专业大二学生",
+  "durationMinutes": 45,
+  "prerequisites": "已学习网络分区、主体客体与基本权限概念。",
+  "objectives": [
+    "区分身份认证、操作授权与网络策略",
+    "用允许和拒绝路径解释最小权限",
+    "根据可观察证据判断请求停止位置"
+  ],
+  "slides": [
+    {
+      "id": "problem",
+      "title": "有账号就能访问吗？",
+      "minutes": 5,
+      "bullets": [
+        "提出有效账号仍被拒绝的场景",
+        "区分身份、角色与网络位置"
+      ],
+      "notes": "让学生先预测：分析员是否可以写入？管理员是否能绕过网络策略？收集答案，不立即给结论。",
+      "kind": "intro"
+    },
+    {
+      "id": "mechanisms",
+      "title": "三道检查分别回答什么",
+      "minutes": 10,
+      "bullets": [
+        "认证：你是谁，凭据是否有效",
+        "授权：这个角色能执行本次操作吗",
+        "网络策略：是否允许到服务的通道"
+      ],
+      "notes": "三者分别建模，不能相互替代。此实验是逻辑教学模型，不是完整的零信任架构或产品协议。参考 NIST SP 800-207 可进一步讨论持续评估与策略执行。",
+      "kind": "content"
+    },
+    {
+      "id": "allow",
+      "title": "逐步验证允许路径",
+      "minutes": 10,
+      "bullets": [
+        "分析员、读取、凭据有效、通道允许",
+        "逐步检查三道决策并观察数据库收到请求"
+      ],
+      "demoId": "identity-lab",
+      "notes": "先让学生预测，再逐步点击下一步。点击对象或选择观察对象阅读边界职责，拖动真实三维场景观察逻辑路径。",
+      "kind": "demo"
+    },
+    {
+      "id": "deny",
+      "title": "每次只改变一个条件",
+      "minutes": 12,
+      "bullets": [
+        "分析员写入在授权环节停止",
+        "管理员遇到关闭通道仍被拒绝",
+        "无效凭据在认证环节停止"
+      ],
+      "demoId": "identity-lab",
+      "notes": "分别改变操作、网络与凭据，逐个复位；不要同时改多个条件。使用二维视图比较相同模型，说明空间位置是示意，决策由程序计算。",
+      "kind": "demo"
+    },
+    {
+      "id": "evaluate",
+      "title": "解释证据与边界",
+      "minutes": 8,
+      "bullets": [
+        "给出拒绝位置及其依据",
+        "为访客设计最小权限策略",
+        "说明教学模拟与真实系统的差别"
+      ],
+      "notes": "答案：访客在授权环节拒绝；管理员仍受网络策略约束；认证不授予操作权限。评价学生能否给出条件、观察结果与解释，而不仅是说对错。所有数据为合成，不进行真实扫描或攻击。",
+      "kind": "quiz"
+    }
+  ],
+  "demos": [
+    {
+      "id": "identity-lab",
+      "title": "3D 最小权限决策路径实验",
+      "type": "html",
+      "htmlFile": "demos/identity-3d/index.html",
+      "steps": [
+        "保持默认设置逐步走完请求",
+        "将操作切换为写入，观察授权拒绝",
+        "改为管理员，关闭通道，观察网络拒绝",
+        "取消有效凭据，观察认证失败",
+        "切换二维并返回三维，复位过程"
+      ],
+      "expectedResult": "请求只在身份有效、角色允许本次操作、网络通道允许时到达数据库，其余在对应检查停止。",
+      "explanation": "三个布尔与角色条件由同一决策模型计算；三维与二维共享状态，不连接真实目标。",
+      "resources": [
+        {
+          "path": "model.js",
+          "file": "demos/identity-3d/model.js"
+        },
+        {
+          "path": "app.js",
+          "file": "demos/identity-3d/app.js"
+        },
+        {
+          "path": "style.css",
+          "file": "demos/identity-3d/style.css"
+        },
+        {
+          "path": "vendor/teaching-3d.js",
+          "file": "demos/network-3d/vendor/teaching-3d.js"
+        },
+        {
+          "path": "vendor/THREE-LICENSE.txt",
+          "file": "demos/network-3d/vendor/THREE-LICENSE.txt"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "id": "minimum-privilege-3d"
+}

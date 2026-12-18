@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "css3d-encapsulation",
+  "title": "协议封装与以太网最小帧",
+  "audience": "学习计算机网络入门的本科生",
+  "prerequisites": "认识应用、TCP、IPv4和以太网的名称；课堂使用支持CSS 3D的现代浏览器。",
+  "durationMinutes": 15,
+  "objectives": [
+    "按封装顺序计算TCP段、IPv4包与Ethernet II帧的长度",
+    "解释最小以太网载荷与填充所在位置",
+    "通过分层与参数对照核验封装和解封状态"
+  ],
+  "slides": [
+    {
+      "id": "opening",
+      "title": "100B数据上网后，还是100B吗？",
+      "kind": "intro",
+      "minutes": 2,
+      "bullets": [
+        "应用数据经过TCP、IPv4和Ethernet II封装",
+        "每次封装添加本层开销",
+        "预测100B应用负载的最终帧长"
+      ],
+      "notes": "先让学生写下预测。约定本课TCP与IPv4均无选项，分别20B；Ethernet II头14B、FCS4B，不计前导码、帧间隙或VLAN。空间深度表达封装层次，图形面积不按字节比例绘制。"
+    },
+    {
+      "id": "derive",
+      "title": "逐层相加，再处理最小载荷",
+      "kind": "content",
+      "minutes": 3,
+      "bullets": [
+        "TCP段 = 应用负载 + 20B",
+        "IPv4包 = TCP段 + 20B",
+        "填充 = max(0, 46B − IPv4包长度)",
+        "Ethernet II帧 = 14B + IPv4包 + 填充 + 4B"
+      ],
+      "notes": "强调Ethernet II最小payload为46B，指其承载的IP包与填充合计。以太网填充不计入IPv4总长度。0B应用负载仍有TCP与IP头，是本课用于长度计算的模型输入，不表示所有场景会实际发送该帧。本页不生成FCS值。"
+    },
+    {
+      "id": "assemble",
+      "title": "在CSS三维拆解台上封装与解封",
+      "kind": "demo",
+      "minutes": 5,
+      "demoId": "layers",
+      "bullets": [
+        "100B负载逐步封装：120B → 140B → 158B",
+        "反向解封，观察当前最外层与包含状态",
+        "调节展开间距与视角，核对四层内容",
+        "修改负载时，当前阶段与长度同步更新"
+      ],
+      "notes": "打开关联演示，连续封装三步，再解封三步。用实线、虚线和文字共同定位已包含层与当前最外层。调整间距和倾角，说明这只是观察方式，不影响长度。改变负载保持当前步骤并重新计算，所有层说明、账本和状态立即使用新值。"
+    },
+    {
+      "id": "boundaries",
+      "title": "0B与1460B：填充和最大帧的对照",
+      "kind": "demo",
+      "minutes": 3,
+      "demoId": "layers",
+      "bullets": [
+        "0B负载：TCP20B、IP40B，填充6B，帧64B",
+        "1460B负载：TCP1480B、IP1500B，帧1518B",
+        "复位恢复100B与初始观察视角"
+      ],
+      "notes": "将负载改为0并封装到底，核对40B IP包加6B填充到46B以太网载荷。再改为1460，观察填充为0、帧长1518。输入越界或小数应清除旧结果并提示修正。用复位结束演示。"
+    },
+    {
+      "id": "quiz-summary",
+      "title": "填充属于哪一层？",
+      "kind": "quiz",
+      "minutes": 2,
+      "bullets": [
+        "0B应用负载为什么得到64B帧？",
+        "6B填充是否增加IPv4总长度？",
+        "用一句话解释封装与解封的方向"
+      ],
+      "notes": "参考答案：TCP20+IPv4头20构成40B IP包，以太网补6B到46B，再加14B头与4B FCS得到64B；填充属于以太网，不增加IPv4总长度；封装从应用向外添加协议开销，解封从最外层向内移除。总时长15分钟。"
+    }
+  ],
+  "demos": [
+    {
+      "id": "layers",
+      "type": "html",
+      "title": "CSS 3D四层封装拆解台",
+      "htmlFile": "demos/css3d-encapsulation.html",
+      "steps": [
+        "保持100B，连续封装三步，观察120、140、158B，再逐步解封。",
+        "拖动展开间距与视角，查看层次；改变负载观察长度即时更新。",
+        "设置0B，观察6B以太网填充和64B帧；设置1460B，观察1518B帧。",
+        "点击复位，恢复100B、初始阶段、28px间距与22度视角。"
+      ],
+      "expectedResult": "100B得到TCP120、IP140、Ethernet158B；0B得到TCP20、IP40、填充6、Ethernet64B；1460B得到Ethernet1518B。封装解封逐步更新当前最外层；参数变化同步更新层内容和账本。",
+      "explanation": "TCP与IPv4头各20B，无选项。Ethernet II头14B、FCS4B，载荷至少46B，填充=max(0,46−IP长度)。不含前导码、帧间隙、VLAN。CSS perspective、rotateX与translateZ表现层次，无WebGL与外部资源；块的面积不代表字节比例。"
+    }
+  ]
+}

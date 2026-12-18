@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "tests"],
+  "properties": {
+    "version": { "const": 1 },
+    "offline": { "type": "boolean" },
+    "browser": { "enum": ["msedge", "chrome", "chromium"] },
+    "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 30000 },
+    "viewport": {
+      "type": "object", "additionalProperties": false, "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 320, "maximum": 4096 },
+        "height": { "type": "integer", "minimum": 240, "maximum": 4096 }
+      }
+    },
+    "tests": {
+      "type": "array", "minItems": 1, "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "steps"],
+        "oneOf": [{ "required": ["demoId"] }, { "required": ["entry"] }],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "demoId": { "type": "string", "minLength": 1 },
+          "entry": { "type": "string", "minLength": 1 },
+          "steps": {
+            "type": "array", "minItems": 1, "maxItems": 200,
+            "items": { "$ref": "#/definitions/step" },
+            "contains": { "type": "object", "required": ["action"], "properties": { "action": { "pattern": "^expect" } } }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "target": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["selector"],
+          "properties": { "selector": { "type": "string", "minLength": 1 }, "moduleId":{"type":"string","pattern":"^[a-z0-9-]{1,64}$"} }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["role", "name"],
+          "properties": {
+            "role": { "type": "string", "minLength": 1 },
+            "moduleId":{"type":"string","pattern":"^[a-z0-9-]{1,64}$"},
+            "name": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "step": {
+      "type": "object", "additionalProperties": false, "required": ["action"],
+      "properties": {
+        "action": { "enum": ["click", "fill", "select", "check", "press", "expectText", "expectValue", "expectVisible", "expectEnabled", "expectChecked", "expectCount", "expectAttribute", "expectStyle", "expectUrl", "expectCanvas"] },
+        "target": { "$ref": "#/definitions/target" },
+        "value": { "type": "string" },
+        "key": { "type": "string", "minLength": 1 },
+        "equals": { "type": ["string", "boolean", "integer"] },
+        "contains": { "type": "string" },
+        "attribute": { "type": "string", "minLength": 1 },
+        "property": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["2d", "webgl2"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "action": { "not": { "const": "expectUrl" } } } }, "then": { "required": ["target"] } },
+        { "if": { "properties": { "action": { "enum": ["fill", "select"] } } }, "then": { "required": ["value"] } },
+        { "if": { "properties": { "action": { "const": "press" } } }, "then": { "required": ["key"] } },
+        { "if": { "properties": { "action": { "const": "check" } } }, "then": { "required": ["equals"], "properties": { "equals": { "type": "boolean" } } } },
+        { "if": { "properties": { "action": { "enum": ["expectText", "expectAttribute", "expectStyle", "expectUrl"] } } }, "then": {
+          "oneOf": [{ "required": ["equals"] }, { "required": ["contains"] }],
+          "properties": { "equals": { "type": "string" } }
+        } },
+        { "if": { "properties": { "action": { "const": "expectValue" } } }, "then": { "required": ["equals"], "properties": { "equals": { "type": "string" } } } },
+        { "if": { "properties": { "action": { "enum": ["expectVisible", "expectEnabled", "expectChecked"] } } }, "then": { "required": ["equals"], "properties": { "equals": { "type": "boolean" } } } },
+        { "if": { "properties": { "action": { "const": "expectCount" } } }, "then": { "required": ["equals"], "properties": { "equals": { "type": "integer", "minimum": 0 } } } },
+        { "if": { "properties": { "action": { "const": "expectAttribute" } } }, "then": { "required": ["attribute"] } },
+        { "if": { "properties": { "action": { "const": "expectStyle" } } }, "then": { "required": ["property"] } },
+        { "if": { "properties": { "action": { "const": "expectCanvas" } } }, "then": { "required": ["kind"] } },
+        { "if": { "properties": { "action": { "enum": ["click", "fill", "select", "press", "expectCanvas"] } } },
+          "then": { "not": { "anyOf": [{ "required": ["equals"] }, { "required": ["contains"] }] } } },
+        { "if": { "properties": { "action": { "not": { "enum": ["expectText", "expectAttribute", "expectStyle", "expectUrl"] } } } },
+          "then": { "not": { "required": ["contains"] } } },
+        { "if": { "properties": { "action": { "not": { "enum": ["fill", "select"] } } } },
+          "then": { "not": { "required": ["value"] } } },
+        { "if": { "properties": { "action": { "not": { "const": "press" } } } },
+          "then": { "not": { "required": ["key"] } } },
+        { "if": { "properties": { "action": { "not": { "const": "expectAttribute" } } } },
+          "then": { "not": { "required": ["attribute"] } } },
+        { "if": { "properties": { "action": { "not": { "const": "expectStyle" } } } },
+          "then": { "not": { "required": ["property"] } } },
+        { "if": { "properties": { "action": { "not": { "const": "expectCanvas" } } } },
+          "then": { "not": { "required": ["kind"] } } },
+        { "if": { "properties": { "action": { "const": "expectUrl" } } },
+          "then": { "not": { "required": ["target"] } } }
+      ]
+    }
+  }
+}

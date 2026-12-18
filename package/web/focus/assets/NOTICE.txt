@@ -1,0 +1,10 @@
+Reference design assets supplied by the user in kizupi.zip.
+logo-mark.svg: original Kizupi pixel owl retained from the previous reference design.
+bricolage-grotesque-latin.woff2: Bricolage Grotesque font asset supplied with that design.
+The original archive is retained outside the distributed application in output/new-site/reference/.
+
+Current visual reference: onepagelove-scula.zip supplied by the user.
+workshop-mark.svg: newly authored geometric workshop mark, not the Scula brand.
+Scula layout, colors and rounded surfaces are adapted in CSS; no reference scripts,
+tracking, external forms, SF Pro font files or website screenshots ship with the app.
+The reference capture is retained outside the distributed app in output/scula/reference/.

@@ -1,0 +1,29 @@
+.layout-controls{position:relative}.layout-options{position:absolute;right:0;top:calc(100% + 12px);width:220px;padding:10px;background:#fffef9;border:1px solid #cdd9c5;border-radius:8px;box-shadow:0 12px 36px #203e2926;z-index:60}.layout-options p{font-size:11px;color:#5b7054;margin:3px 7px 9px}.layout-options button{display:block;width:100%;text-align:left;font-size:12px;border:0;border-radius:4px;padding:9px;background:transparent;color:#31573d}.layout-options button:hover{background:#e8efdf}.layout-options small{display:block;font-size:10px;line-height:1.8;color:#64735c;border-top:1px solid #e1e7d7;margin:6px 7px 0;padding-top:8px}.workspace-splitter{touch-action:none;user-select:none;z-index:12;display:flex;align-items:center;justify-content:center}.workspace-splitter.vertical{position:absolute;top:0;bottom:0;width:10px;transform:translateX(-50%);cursor:col-resize}.workspace-splitter.vertical span{width:3px;height:44px;border-radius:4px;background:#92ad84;opacity:.55}.workspace-splitter:hover,.workspace-splitter:focus-visible{background:#72976833;outline:2px solid #648758;outline-offset:-2px}.workspace-splitter.horizontal{height:12px;min-height:12px;cursor:row-resize;flex-shrink:0;margin:2px 0}.workspace-splitter.horizontal span{width:48px;height:3px;border-radius:3px;background:#92ad84;opacity:.65}.resize-shield{position:fixed;inset:0;z-index:10000;background:transparent}.layout-resizing{user-select:none}.layout-resizing iframe{pointer-events:none!important}.workspace-splitter[hidden],.resize-shield[hidden],.layout-options[hidden]{display:none!important}
+body.material-tools-collapsed #material-actions,body.material-tools-collapsed #downloads,body.material-tools-collapsed #verification-panel,body.material-tools-collapsed #version-note{display:none!important}
+@media(min-width:761px){
+  body.layout-ready .workspace{position:relative;grid-template-columns:var(--library-width,204px) minmax(0,1fr) var(--chat-width,360px);grid-template-areas:"library materials conversation";grid-template-rows:minmax(0,1fr);height:calc(100dvh - 72px);min-height:0}
+  body.layout-ready .library{grid-area:library;overflow:hidden}
+  body.layout-ready .materials{grid-area:materials;overflow:auto;padding:18px 20px 16px}
+  body.layout-ready .conversation{grid-area:conversation;overflow:auto;padding:18px 18px 12px;min-height:0}
+  body.layout-ready .messages{flex:1 1 160px;min-height:100px}
+  body.layout-ready .composer{flex-shrink:0}
+  body.layout-ready .studio-heading{margin-bottom:12px;flex-wrap:wrap}
+  body.layout-ready .studio-heading h2{font-size:22px;max-width:none}
+  body.layout-ready .studio-heading p{display:none}
+  body.layout-ready .course-workspace{flex:1;min-height:0;overflow:visible}
+  body.layout-ready .preview-stage{min-height:240px;flex:1 0 260px}
+  body.layout-ready .preview-stage.preview-height-custom{height:var(--preview-height);min-height:var(--preview-height);flex:0 0 var(--preview-height)}
+  body.layout-ready .scene-workspace{min-height:620px}
+  body.layout-ready .spatial-stage{min-height:260px}
+  body.layout-ready .materials-heading{margin-bottom:6px}
+  body.layout-ready .material-actions{margin-bottom:8px;flex-wrap:wrap}
+  body.layout-ready .verification-panel{margin-top:8px}
+  body.layout-ready .downloads{padding-top:8px;flex-wrap:wrap}
+  body.layout-ready .chapter-tabs{padding-bottom:10px}
+  body.layout-ready .conversation-label{margin-bottom:10px}  body.layout-ready.library-collapsed .workspace{grid-template-columns:minmax(0,1fr) var(--chat-width,360px);grid-template-areas:"materials conversation"}
+  body.layout-ready.library-collapsed .library{display:none}
+  body.layout-ready.chat-collapsed .workspace{grid-template-columns:var(--library-width,204px) minmax(0,1fr);grid-template-areas:"library materials"}
+  body.layout-ready.chat-collapsed.library-collapsed .workspace,body.layout-ready.studio-focused .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"materials"}
+  body.layout-ready.studio-focused .materials{max-width:none;margin:0;padding:18px 24px;width:100%}
+}
+@media(max-width:760px){.workspace-splitter{display:none!important}.layout-options{position:fixed;top:64px;right:10px;max-width:calc(100vw - 20px)}.app-actions #layout-open{padding:7px 4px;font-size:10px}.appbar .brand small{display:none}.appbar .brand{font-size:14px;gap:5px}.appbar .brand-mark{width:27px;height:30px}.appbar .brand-mark svg{width:23px;height:23px}.appbar{padding-left:10px;padding-right:10px}.app-actions #agent-center-open{padding:6px 4px}.preview-height-custom{height:auto;min-height:350px}}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>一条请求，能走到哪里 · 三维网络实验</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><div><p class="subject">网络分区与访问控制</p><h1>一条请求，能走到哪里</h1><p class="lead">转动拓扑，看清分区。改变一条规则，验证报文经过的每个检查点。</p></div>
+      <div class="view-actions"><button id="camera-reset">复位视角</button><button id="view-mode">二维视图</button></div>
+    </header>
+    <section class="experiment" aria-label="网络分区实验">
+      <div class="visual-column">
+        <div class="scene-wrap">
+          <div class="scene-toolbar"><span id="renderer-status" role="status">正在准备三维场景</span><span class="scene-help">拖动旋转 · 滚轮缩放 · 点选设备</span></div>
+          <div id="scene" aria-label="可旋转的三维网络拓扑"></div>
+          <div class="scene-legend"><span><i class="line"></i>网络连接</span><span><i class="packet"></i>当前请求</span><span><i class="blocked"></i>被策略拦截</span></div>
+        </div>
+        <div class="playback">
+          <p id="event-text" role="status" aria-live="polite">选择场景，发送第一份请求。</p>
+          <div class="play-controls"><button id="previous">上一步</button><button id="play" class="primary">播放</button><button id="next">下一步</button><button id="reset">复位实验</button>
+            <label for="speed">节奏</label><select id="speed"><option value="1800">讲解</option><option value="1000">快速</option><option value="3000">观察</option></select></div>
+          <div class="progress"><label for="progress">过程</label><input id="progress" type="range" value="0" min="0" max="3"><output id="position">0 / 3</output></div>
+          <div id="event-list" class="events" aria-label="报文事件"></div>
+        </div>
+      </div>
+      <aside>
+        <section class="settings"><h2>发起一次请求</h2>
+          <label for="scenario">来源与目标</label><select id="scenario">
+            <option value="web">公网 → Web · TCP443</option><option value="direct-db">公网 → 数据库 · TCP5432</option>
+            <option value="web-db">Web → 数据库 · TCP5432</option><option value="office-db">办公终端 → 数据库 · TCP5432</option>
+          </select>
+          <label class="rule"><input id="allow-database" type="checkbox"><span>允许 Web → 数据库<br><small>仅匹配 DMZ Web 来源与 TCP5432</small></span></label>
+          <p class="hint">边界默认允许公网访问 Web 的 TCP443。规则变化后，从起点重新验证。</p>
+        </section>
+        <section class="inspection"><h2>设备检查</h2><label for="device-select">选择设备，也可直接点击场景</label><select id="device-select"></select><div id="device-details"></div></section>
+        <section class="packet-panel"><h2>当前请求</h2><dl><dt>来源</dt><dd id="source">—</dd><dt>目标</dt><dd id="destination">—</dd><dt>协议 / 端口</dt><dd id="protocol">—</dd></dl><p id="rule-result" class="rule-result">尚未检查</p></section>
+      </aside>
+    </section>
+    <section class="teaching">
+      <div><h2>对照验证</h2><p>先让 Web 访问数据库，观察默认拒绝；启用允许规则后再次回放。保持规则启用，再用办公终端请求同一端口，比较来源条件。</p></div>
+      <div><h2>解释这张图</h2><p>空间位置帮助观察分区与连线。访问结论由来源、目标、协议和端口计算。本实验采用简化的无状态过滤模型，连通路径与授权结论需要分别判断。</p></div>
+    </section>
+    <footer>鼠标拖动旋转、右键拖动平移、滚轮缩放。也可使用设备选择框。二维视图保留相同规则与事件。全部资源在本地加载。</footer>
+  </main>
+  <script src="vendor/teaching-3d.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

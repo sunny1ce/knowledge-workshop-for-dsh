@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="知识点工坊备课与课堂：备好一堂课，再一起走进课堂。"><title>知识点工坊 · 备课与课堂</title><link rel="icon" href="/focus/assets/workshop-mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/teacher.css"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/agent-tools.css"><link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/organization.css"><script src="/vendor/teaching-3d.js" defer></script><link rel="stylesheet" href="/focus/style.css"><script type="module" src="/focus/app.js"></script><link rel="stylesheet" href="/chat-markdown.css"><link rel="stylesheet" href="/subjects.css"></head>
+<body class="focus-site" data-focus-view="preparation" data-course-state="choosing">
+  <header class="appbar">
+    <a class="brand" href="/focus/" aria-label="知识点工坊新版首页"><img src="/focus/assets/workshop-mark.svg" width="34" height="34" alt=""><span>知识点工坊</span><small id="app-version" class="app-version" hidden></small></a>
+    <div class="app-actions"><a class="original-site" href="/original/" aria-label="原版工作台"><span class="original-site-full">旧版（兼容）</span><span class="original-site-short">旧版</span></a>
+      <div class="top-tool-group" role="group" aria-label="工作区"><span class="top-group-label">工作区</span><div id="view-tools" class="top-group-actions"><button id="focus-studio" class="quiet header-tool" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>课堂专注</span></button><button id="toggle-chat" class="quiet header-tool" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16v13H9l-5 4V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8m-8 4h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>收起备课</span></button></div></div>
+      <div class="top-tool-group" role="group" aria-label="资料与设置"><div class="top-group-heading"><span class="top-group-label">资料与设置</span><span id="connection" class="connection">正在连接</span></div><div id="system-tools" class="top-group-actions"><button id="settings-open" class="quiet">模型设置</button></div></div>
+    </div>
+  </header>
+  <nav class="mobile-tabs" aria-label="工作区切换"><button id="show-chat" class="selected">继续对话</button><button id="show-preview">查看材料</button></nav>
+  <section id="classroom-header" class="classroom-header" aria-label="课堂控制" hidden>
+    <button id="back-preparation" type="button" class="soft-button">返回备课</button>
+    <strong id="classroom-title">课堂材料</strong><div id="classroom-picker"></div>
+    <button id="select-region" type="button" class="soft-button" aria-pressed="false">选择区域</button>
+    <button id="classroom-fullscreen" type="button" class="soft-button">全屏</button>
+    <details id="classroom-tools" class="classroom-tools"><summary role="button">课堂工具</summary><div id="classroom-tool-content"></div></details>
+  </section>
+  <main class="workspace">
+    <aside class="library" aria-label="课程库">
+      <div class="library-heading"><h2>备课项目</h2><button id="new-course" class="icon-button" aria-label="新建课程" title="新建课程">＋</button></div>
+      <div class="library-organization" role="group" aria-label="查找与整理课程">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="搜索课程" placeholder="搜索课程"></label>
+      <div class="library-tools"><select id="course-filter" aria-label="课程筛选"><option value="active">进行中的课程</option><option value="favorite">收藏的课程</option><option value="archived">已归档课程</option></select><button id="import-course" class="quiet" title="导入导出包中的 course.json">导入课程</button></div>
+      <input id="import-course-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div id="course-list" class="course-list"></div>
+      <div class="library-bottom"><span class="local-dot" aria-hidden="true"></span>课程保存在本机<small>对话、源文件与历史版本自动保存</small></div>
+    </aside>
+    <section class="conversation" aria-label="备课对话">
+      <div class="preparation-banner"><div><h2>备好一堂课，<br>再一起走进课堂。</h2><span class="preparation-subtitle">网络安全教学工作室</span></div><img src="/focus/assets/logo-mark.svg" width="72" height="72" alt=""></div><div class="preparation-course-bar"><span>备课助手</span><button id="enter-classroom" type="button" class="primary" disabled>进入课堂</button></div><div class="conversation-context">
+      <div class="conversation-label"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 1.7 5.2L17 9l-5.3 1.8L10 16l-1.7-5.2L3 9l5.3-1.8L10 2Z" stroke="currentColor" stroke-width="1.3"/></svg><span>备课助手</span></div>
+      <div class="course-heading"><div><h1 id="course-title">从你的下一堂课开始</h1></div><div class="course-heading-actions"><button id="rename-course" class="quiet" hidden>重命名</button><button id="manage-course" class="quiet" aria-label="课程管理" hidden>•••</button></div></div>
+      <div id="teaching-brief" class="teaching-brief" hidden><button id="edit-brief" class="quiet">教学要求</button><span id="brief-summary" hidden></span></div>
+      <div id="archived-banner" class="archived-banner" hidden><span>本课已归档，材料仍可查看和下载。</span><button id="restore-course" class="quiet">恢复课程</button></div>
+      </div>
+      <div id="messages" class="messages" tabindex="0" aria-label="对话记录" aria-live="polite">
+        <div class="welcome"><h2>开始备课</h2><button id="sample-tcp" class="sample-button"><span>体验 TCP 交互课</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div id="run-panel" class="run-panel" hidden><div class="run-summary"><span id="run-state" role="status"></span><button id="run-show-error" type="button" class="quiet" hidden>查看错误</button><button id="cancel-run" class="quiet" hidden>停止生成</button></div><details class="run-info"><summary>运行详情</summary><p id="run-message"></p><p id="run-task" class="run-metrics"></p><p id="run-metrics" class="run-metrics"></p><details id="run-details"><summary>执行记录</summary><ol id="run-events"></ol></details></details></div>
+      <div id="source-recovery" class="source-recovery" hidden><button id="recover-source" type="button" class="quiet">恢复本地成果</button></div>
+      <div id="references" class="references"></div>
+      <div class="quick-task-section"><h2 class="group-title">常用备课</h2><div id="quick-tasks" class="quick-tasks" aria-label="常用备课操作"><button data-task="outline">先拟大纲</button><button data-task="generate">直接生成</button><button data-task="exercise">补充练习</button><button data-task="demo">丰富演示</button></div></div>
+      <form id="composer" class="composer"><fieldset id="request-options" class="request-options"><legend>任务设置</legend><div class="agent-task-picker"><label for="agent-task">任务</label><select id="agent-task"><option value="auto">自动判断</option><option value="answer">知识问答 · 只读</option><option value="plan">教学设计 · 只读</option><option value="light">轻量课件</option><option value="generate">标准课件</option><option value="complex">复杂课件</option><option value="revise">局部修改</option><option value="diagnose">问题诊断 · 只读</option></select></div></fieldset><label class="prompt-label" for="prompt">备课要求</label><textarea id="prompt" rows="3" maxlength="40000"></textarea><div class="composer-tools"><button id="attach" type="button" class="quiet" title="添加文本、PDF、Word或图片资料">＋ 参考资料</button><span class="shortcut">Ctrl + Enter 发送</span><button id="send" type="submit" class="primary">开始备课 <span aria-hidden="true">↑</span></button></div></form>
+      <input id="reference-file" type="file" accept=".html,.htm,.txt,.md,.json,.pdf,.docx,.png,.jpg,.jpeg,.webp" hidden>
+    </section>
+    <section class="materials" aria-label="教学材料">
+      <div class="studio-heading"><div><h2 id="workspace-title">网络安全立体课堂</h2><p>在空间中观察，在操作中理解。</p></div><div class="studio-view-tabs" role="tablist" aria-label="教学视图"><button id="view-scene" role="tab" aria-selected="true">立体探索</button><button id="view-course" role="tab" aria-selected="false" disabled>课程材料</button></div></div>
+      <div id="scene-workspace" class="scene-workspace">
+        <div class="chapter-tabs" role="tablist" aria-label="内置立体示例"><button data-chapter="boundary" class="active" role="tab" aria-selected="true">网络边界</button><button data-chapter="layers" role="tab" aria-selected="false">协议封装</button><span>内置教学示例</span></div>
+        <div id="spatial-stage" class="spatial-stage" data-renderer="loading"><div class="scene-caption"><h3 id="studio-chapter-title">一次访问，如何穿过网络边界？</h3><p id="studio-chapter-description">让一次访问，走过真实的策略检查。</p></div><div class="scene-view-controls"><button id="studio-top-view" title="从上方观察整个结构">俯视</button><button id="studio-reset-view">复位视角</button></div><div id="studio-canvas" class="studio-canvas"></div><div id="studio-fallback" class="studio-fallback" hidden><h3>当前设备未能启动 3D</h3><p>仍可点选对象、调整参数，逐步观察同一教学模型。</p><div id="fallback-objects"></div></div><div class="scene-bottom"><span id="renderer-note">正在准备三维场景…</span><button id="studio-expand" aria-pressed="false">展开结构</button></div></div>
+        <div class="object-inspector"><div class="object-picker"><label for="object-select">观察对象</label><select id="object-select"></select></div><div class="object-copy"><div><h3 id="object-title">内网防火墙</h3><span id="object-zone">边界</span></div><p id="object-description"></p></div></div>
+        <div class="lesson-process"><div class="lesson-parameters" id="network-parameters"><label>请求场景<select id="studio-scenario"><option value="web-db">Web → 数据库</option><option value="direct-db">公网 → 数据库</option><option value="public-web">公网 → Web</option><option value="office-db">办公终端 → 数据库</option></select></label><label class="policy-toggle"><input type="checkbox" id="allow-database">允许 Web 访问数据库</label></div><div class="lesson-parameters" id="layer-parameters" hidden><label>应用数据字节数<input id="payload-bytes" type="number" value="100" min="0" max="1460" step="1"></label><p>基本 TCP / IPv4 首部，无选项、无 VLAN。</p></div><div class="process-explanation"><span id="studio-step-label">发起请求</span><p id="process-result" role="status"></p></div><div class="process-controls"><button id="studio-previous" aria-label="上一步">上一步</button><button id="studio-play" class="primary" aria-pressed="false">播放过程</button><button id="studio-next" aria-label="下一步">下一步</button><input type="range" id="process-range" min="0" max="1" value="0" aria-label="教学过程进度"><output id="process-step">1 / 2</output><button id="studio-reset">复位演示</button></div></div>
+      </div>
+      <div id="course-workspace" class="course-workspace" hidden>
+      <section class="material-browser" aria-label="材料浏览">
+      <div class="browser-section-heading"><h3>课程交付材料</h3>
+      <div id="material-actions" class="material-actions" hidden><button id="open-outline" class="quiet">课程大纲</button><button id="fork-version" class="quiet">从本版另建课程</button><span id="old-version-note" hidden>正在查看历史版本</span></div>
+      </div>
+      <div class="browser-selectors">
+      <label class="materials-heading" for="version"><span>历史版本</span><select id="version" aria-label="历史版本" disabled><option>尚无版本</option></select></label>
+      <div class="preview-toolbar"><label for="preview-kind">预览内容</label><div class="preview-picker"><select id="preview-kind" aria-label="预览内容" disabled><option>选择教学材料</option></select><a id="open-preview" class="quiet" target="_blank" rel="noopener noreferrer" hidden>独立打开 ↗</a></div></div>
+      </div>
+      </section>
+      <div class="preview-stage"><div id="preview-empty" class="preview-empty"><div class="stage-art" aria-hidden="true"><div class="sheet back"></div><div class="sheet front"><span></span><i></i><i></i><i></i><div class="diagram"><b></b><b></b><b></b></div></div><span class="orbit">3D</span></div><h3>让抽象知识变得可见</h3><p>课件、交互演示与讲稿会出现在这里。<br>每次修改保留一个新版本，随时回看。</p><div class="sample-links"><button id="sample-layers" class="quiet">CSS 3D 分层示例</button><button id="sample-network" class="quiet">WebGL 网络示例</button></div></div><div id="preview-loading" class="preview-loading" role="status" hidden>正在加载所选课程版本…</div><iframe id="preview" title="课程材料预览" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="fullscreen" hidden></iframe></div>
+      <section class="delivery-section" aria-labelledby="delivery-heading"><h3 id="delivery-heading" class="group-title">交付与验收</h3>
+      <div id="downloads" class="downloads" hidden><span>下载本版</span><a id="download-pptx">PPTX 课件</a><a id="download-notes">教师讲稿</a><a id="download-source">课程 JSON</a><a id="download-zip" class="download-all">完整课程包 ↓</a></div>
+      <section id="verification-panel" class="verification-panel" aria-label="本版验收" hidden><div class="verification-top"><span id="verification-status" role="status">尚未验收</span><button id="verify-version" class="quiet">验收本版</button></div><p id="verification-note"></p><details id="verification-details" hidden><summary>查看验收详情</summary><div id="verification-results"></div><a id="verification-download">下载验收报告 JSON</a></details></section>
+      <p id="version-note" class="version-note"></p>
+      </section>
+      </div>
+    </section>
+  </main>
+  <aside id="region-inspector" class="region-inspector" aria-label="区域修改" hidden>
+    <div class="inspector-heading"><div><h2>区域修改</h2><span id="inspector-state" role="status">点击课堂中的一个区域</span></div><button type="button" id="inspector-close" class="icon-button" aria-label="关闭区域修改">×</button></div>
+    <div class="inspector-scroll"><div class="selection-controls"><button type="button" id="select-parent" disabled>选中父级</button><button type="button" id="clear-selection">重新选择</button></div>
+    <div id="selected-element" hidden><h3>已选区域</h3><p id="selected-label"></p><p class="selection-ai-note">告诉 AI 你希望如何调整这个区域，代码和实现细节由系统自动处理。</p><button id="edit-text" type="button" class="quiet" hidden>直接编辑文字</button><div id="technical-selection-context" hidden aria-hidden="true"><code id="selected-selector"></code><p id="selected-source"></p><pre id="selected-code" tabindex="0"></pre><p id="selected-resources"></p></div></div>
+    <div id="text-edit-actions" hidden><button id="save-text" type="button" class="primary">保存文字</button><button id="cancel-text" type="button" class="quiet">取消编辑</button><span id="text-edit-status" role="status"></span></div>
+    <form id="regional-form"><label for="regional-prompt">修改要求</label><textarea id="regional-prompt" rows="5" maxlength="12000" required></textarea><button id="apply-revision" type="submit" class="primary" disabled>应用修改</button></form>
+    <div id="region-progress" role="status" hidden></div><button id="regional-cancel" type="button" class="soft-button" hidden>停止修改</button>
+    </div>
+  </aside>
+  <dialog id="settings-dialog"><form id="settings-form">
+    <div class="dialog-heading"><h2>模型设置</h2><button type="button" id="settings-close" class="icon-button" aria-label="关闭设置">×</button></div>
+    <section class="settings-section" aria-labelledby="connection-heading"><h3 id="connection-heading">连接配置</h3><p class="section-description">连接模型后，就可以在这里连续对话备课。</p>
+      <div class="protocol-note"><strong>DeepSeek Messages API</strong><span>使用 DSH 原生模型适配器。地址需提供 Messages 协议；仅提供 /chat/completions 的中转接口不适用。</span></div>
+      <label>API 根地址<input id="base-url" type="url" required placeholder="https://api.deepseek.com/anthropic"></label><label>模型名称<input id="model" required placeholder="deepseek-flash"></label><label>API Key<input id="api-key" type="password" autocomplete="new-password" placeholder="请输入 API Key"></label><p id="key-status" class="field-note"></p><label class="checkbox"><input id="clear-key" type="checkbox">清除已保存的密钥</label><p id="runtime-status" class="runtime-status"></p><p class="field-note">密钥保存在本机服务端，不回传页面。请妥善保管 .workshop 数据目录。</p>
+      <div class="connection-test"><button id="test-connection" type="button" class="secondary">测试连接</button><span>用当前填写的配置进行一次简短问答。</span></div><p id="connection-test-result" role="status" class="test-result" hidden></p>
+    </section>
+    <section id="settings-advanced" class="settings-section" aria-labelledby="settings-advanced-heading"><h3 id="settings-advanced-heading">运行与模型策略</h3><p class="section-description">按需展开，分别管理运行上限、任务模型与用量估算。</p>
+      <details class="agent-limits"><summary>单轮运行上限</summary><p>各任务还会使用更小的额度。达到上限后停止，源文件保留；额度不等于费用上限。</p><div class="brief-grid"><label>最长时长（秒）<input id="limit-seconds" type="number" min="30" max="1800" step="1" required></label><label>处理步骤上限<input id="limit-steps" type="number" min="2" max="100" step="1" required></label><label>工具调用上限<input id="limit-tools" type="number" min="1" max="150" step="1" required></label><label>连续工具失败上限<input id="limit-failures" type="number" min="2" max="5" step="1" required></label></div></details>
+    </section>
+    <div class="settings-footer"><p id="settings-error" role="alert" class="error-text"></p><button class="primary save-settings" type="submit">保存设置</button></div>
+  </form></dialog>
+  <dialog id="course-dialog"><form id="course-form"><div class="dialog-heading"><h2 id="course-dialog-title">新建课程</h2><button id="course-close" type="button" class="icon-button" aria-label="关闭课程窗口">×</button></div><label>课程名称<input id="new-title" maxlength="120" required placeholder="例如：AES 加密原理与可视化实验"></label><button type="submit" class="primary save-settings">保存课程</button></form></dialog>
+  <dialog id="brief-dialog"><form id="brief-form"><div class="dialog-heading"><h2>这堂课的教学要求</h2><button type="button" id="brief-close" class="icon-button" aria-label="关闭教学要求">×</button></div><p>每次对话都会带上这些要求。临时调整也可以直接在对话中说明。</p><div class="brief-grid"><label>授课对象<input id="brief-audience" maxlength="300" placeholder="例如：网络空间安全专业大二学生"></label><label>课时（分钟）<input id="brief-durationMinutes" type="number" min="1" max="1440" step="1" placeholder="45"></label></div><label>学生基础<textarea id="brief-prerequisites" maxlength="2000" rows="2" placeholder="已经学过什么、哪些概念还不熟悉"></textarea></label><label>教学目标<textarea id="brief-objectives" maxlength="3000" rows="3" placeholder="本节课后，学生应能解释或完成什么"></textarea></label><label>演示与交互偏好<textarea id="brief-demoPreference" maxlength="2000" rows="2" placeholder="例如：逐步回放、参数对照，适合时使用可旋转 3D"></textarea></label><label>授课设备与环境<input id="brief-equipment" maxlength="1000" placeholder="例如：离线投影、普通笔记本、无需额外安装"></label><p id="brief-error" class="error-text" role="alert"></p><button class="primary save-settings" type="submit">保存教学要求</button></form></dialog>
+  <dialog id="manage-dialog"><div class="dialog-heading"><h2>课程管理</h2><button id="manage-close" class="icon-button" aria-label="关闭课程管理">×</button></div><p id="manage-title"></p><div class="manage-actions"><button id="favorite-course" class="secondary">收藏课程</button><button id="archive-course" class="secondary">归档课程</button></div><p class="field-note">归档会从进行中的课程中收起；对话、版本和源文件全部保留，可以随时恢复。</p><p id="manage-error" class="error-text" role="alert"></p></dialog>
+  <dialog id="fork-dialog"><form id="fork-form"><div class="dialog-heading"><h2>从本版另建课程</h2><button type="button" id="fork-close" class="icon-button" aria-label="关闭复用窗口">×</button></div><p id="fork-source"></p><p>复制这一版的课件、Demo 源码、资源与验收计划。新课程独立修改，原课程保留。</p><label>新课程名称<input id="fork-title" maxlength="120" required></label><p id="fork-error" class="error-text" role="alert"></p><button type="submit" class="primary save-settings">创建独立副本</button></form></dialog>
+  <dialog id="outline-dialog" class="outline-dialog"><div class="dialog-heading"><div><h2>课程大纲</h2><p id="outline-meta"></p></div><button id="outline-close" class="icon-button" aria-label="关闭课程大纲">×</button></div><p id="outline-guidance"></p><div id="outline-content"></div></dialog>
+  <dialog id="error-dialog" class="error-dialog" role="alertdialog" aria-labelledby="error-title" aria-describedby="error-message"><div class="dialog-heading"><h2 id="error-title">操作失败</h2><button type="button" id="error-close" class="icon-button" aria-label="关闭错误">×</button></div><p id="error-message"></p><details id="run-error" hidden><summary>诊断详情</summary><p id="run-error-detail"></p></details><div class="error-dialog-actions"><button type="button" id="error-confirm" class="primary">知道了</button></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body></html>

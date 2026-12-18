@@ -1,0 +1,72 @@
+/* Course artifacts share a projection-friendly visual language with native PPTX. */
+.course-slide{border:1px solid #d4dfee;border-radius:20px;background:#f8fafd;color:#15191f;padding:36px 44px}
+.course-slide h1{letter-spacing:-.025em;line-height:1.3;margin:10px 0 28px}
+.course-slide.slide-cover{background:#edf3fc;padding-top:52px}
+.course-slide.has-visual>ul{font-size:clamp(17px,1.5vw,22px);line-height:1.65;max-width:none;padding-left:24px;margin:22px 0 0}
+.course-slide.has-visual>ul li+li{margin-top:6px}
+.slide-visual{margin:20px 0 0;min-width:0;color:#15191f}
+.visual-scene{position:relative;aspect-ratio:12/3.8;min-height:280px}
+.visual-scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#5376a5;stroke-width:.018}
+.visual-box{position:absolute;left:var(--vx);top:var(--vy);width:var(--vw);height:var(--vh);padding:18px 20px;background:#edf3fc;border:1px solid #c9d6e8;border-radius:12px;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow-wrap:anywhere}
+.course-slide .visual-box h2{font-size:clamp(19px,1.85vw,28px);line-height:1.45;margin:0 0 14px;color:#15191f;max-width:none}
+.visual-box p{font-size:clamp(16px,1.5vw,22px);line-height:1.7;margin:0;color:#354963}
+.visual-comparison .visual-box:last-child{background:#e9f5ef;border-color:#bfd9cb}
+.visual-derivation .visual-box{padding:10px 20px;border:0;border-bottom:1px solid #c9d6e8;border-radius:0;background:transparent;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.course-slide .visual-derivation h2{font-size:clamp(18px,1.9vw,27px);margin:0;font-variant-numeric:tabular-nums}
+.visual-code{background:#edf3fc;padding:24px 28px;border:1px solid #c9d6e8;border-radius:12px}
+.visual-code figcaption{font-size:15px;color:#354963;margin-bottom:16px}
+.visual-code pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.visual-code code{font-family:Consolas,'Cascadia Code',monospace;font-size:clamp(16px,1.6vw,23px);line-height:1.65;color:#182f54;background:transparent}
+.visual-sequence .visual-actor{padding:4px;text-align:center;display:block;background:#edf3fc;border-radius:6px;font-size:clamp(14px,1.4vw,20px)}
+.visual-sequence .visual-message{padding:1px 8px;border:0;border-radius:0;background:#f8fafd;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px}
+.course-slide .visual-message h2{font-size:clamp(15px,1.5vw,21px);margin:0}
+.visual-message p{font-size:clamp(13px,1.2vw,17px);line-height:1.4}
+.message-route{display:none}
+.notes-visual{margin:20px 0;padding:18px 0;border-block:1px solid #d4dfee}
+.notes-visual dt{font-weight:600;margin-top:12px}.notes-visual dd{margin:4px 0 12px;line-height:1.7}
+.slide-visual ::selection{background:#c9defb;color:#15191f}
+.visual-stacked .visual-scene{aspect-ratio:auto;min-height:0;display:grid;gap:16px}
+.visual-stacked .visual-scene>svg,.visual-stacked.visual-sequence .visual-actor{display:none}
+.visual-stacked .visual-box{position:static;width:auto;height:auto;min-height:96px;padding:18px}
+.visual-stacked.visual-derivation .visual-box{grid-template-columns:1fr;gap:8px}
+.visual-stacked.visual-sequence .visual-message{display:block;padding:12px;border-bottom:1px solid #c9d6e8}
+.visual-stacked .message-route{display:block;font-size:14px;margin-bottom:8px;color:#354963}
+.visual-stacked .visual-message p{margin-top:8px}
+@media(max-width:900px){
+ .visual-scene{aspect-ratio:auto;min-height:0;display:grid;gap:16px}
+ .visual-scene>svg,.visual-sequence .visual-actor{display:none}
+ .visual-box{position:static;width:auto;height:auto;min-height:96px;padding:18px}
+ .visual-derivation .visual-box{grid-template-columns:1fr;gap:8px}
+ .visual-sequence .visual-message{display:block;border-bottom:1px solid #c9d6e8;padding:12px 0}
+ .visual-message .message-route{display:block;font-size:14px;color:#354963;margin-bottom:8px}
+ .visual-message p{font-size:16px;margin-top:8px}
+ .course-slide .visual-box h2{font-size:21px}.visual-box p{font-size:18px}
+ .visual-code{padding:18px}.visual-code code{font-size:16px}
+}
+@media print{.visual-scene{min-height:240px}.visual-code{break-inside:avoid}.visual-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.visual-graph .graph-node{padding:8px 12px;border:1px solid #245fc5;border-radius:50%;align-items:center;text-align:center;background:#edf3fc}
+.course-slide .graph-node h2{font-size:clamp(17px,1.7vw,25px);margin:0;line-height:1.35}
+.visual-graph .graph-edge-label{padding:2px 5px;margin:0;border:0;border-radius:0;background:#f8fafd;text-align:center;font-size:clamp(16px,1.4vw,20px);line-height:1.4;color:#354963}
+.graph-compact{display:none}
+.graph-node-list{display:flex;gap:12px 24px;flex-wrap:wrap;list-style:none;padding:0}
+.graph-relations{padding-left:24px}.graph-relations li{margin-bottom:14px}.graph-relations p{margin:4px 0;color:#354963}
+.visual-stacked.visual-graph .graph-scene{display:none}.visual-stacked.visual-graph .graph-compact{display:block}
+@media(max-width:900px){.visual-graph .graph-scene{display:none}.visual-graph .graph-compact{display:block}.course-slide .graph-compact h2{font-size:20px;margin:20px 0 10px}.course-slide .graph-compact ul,.course-slide .graph-compact ol{font-size:18px;line-height:1.7}.course-slide .graph-compact li+li{margin-top:8px}}
+.visual-matrix{padding:10px 0}
+.visual-matrix .matrix-table{table-layout:fixed;border-collapse:separate;border-spacing:8px;width:100%;margin:0;font-variant-numeric:tabular-nums}
+.visual-matrix .matrix-table th,.visual-matrix .matrix-table td{text-align:center;vertical-align:middle;white-space:normal;overflow-wrap:anywhere;padding:12px 8px;border:0;line-height:1.5}
+.visual-matrix .matrix-table th{background:transparent;color:#536174;font-size:clamp(17px,1.7vw,23px);font-weight:600}
+.visual-matrix .matrix-table td{height:72px;font-size:clamp(20px,2.2vw,32px);background:#fff;color:#15191f;border:1px solid #c9d6e8}
+.visual-matrix .matrix-table .is-emphasized{border:2px solid #245fc5;background:#e9f5ef;font-weight:600}
+.visual-matrix figcaption{color:#536174;font-size:16px;line-height:1.6;margin-top:10px}
+@media(max-width:600px){.visual-matrix .matrix-table{border-spacing:3px}.visual-matrix .matrix-table th,.visual-matrix .matrix-table td{padding:8px 3px;font-size:18px;height:52px}.visual-matrix .matrix-table th{font-size:16px}}
+
+@media screen and (min-width:960px){
+ .presentation .course-slide.compact-proof{margin:8px 0;padding:16px 32px;min-height:0}
+ .presentation .compact-proof h1{font-size:clamp(28px,2.6vw,40px);margin:4px 0 10px}
+ .compact-proof .slide-visual{margin-top:8px}
+ .compact-proof .visual-derivation .visual-scene{display:grid;gap:2px;aspect-ratio:auto;min-height:0}
+ .compact-proof .visual-derivation .visual-box{position:static;width:auto;height:auto;min-height:0;padding:8px 12px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+ .compact-proof .visual-derivation h2,.compact-proof .visual-derivation p{font-size:clamp(17px,1.4vw,22px);line-height:1.35}
+ .course-slide.compact-proof>ul{margin-top:10px;line-height:1.4}
+}

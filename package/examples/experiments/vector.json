@@ -1,0 +1,83 @@
+{
+  "id": "vector",
+  "topic": "向量的数乘",
+  "prerequisites": "了解平面坐标",
+  "durationMinutes": 6,
+  "kind": "scene",
+  "knownAnswers": [
+    "端点移到 (−6, −2)，方向反转。",
+    "反向"
+  ],
+  "curriculumTags": [
+    "线性代数",
+    "向量的数乘"
+  ],
+  "modules": [
+    {
+      "id": "vector",
+      "kind": "scene",
+      "title": "观察向量长度与方向",
+      "origin": "builtin",
+      "source": {
+        "html": "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>观察向量长度与方向</title><style>body{font:16px system-ui;color:#153365;margin:10px;text-align:center}output{display:block;font:bold 24px system-ui}input{width:70%;vertical-align:middle;accent-color:#245ddd}svg{width:100%;height:100px}line{stroke:#8ea8cc}text{fill:#164ca9;font:16px system-ui}</style></head><body>\n<svg viewBox=\"0 0 260 100\" role=\"img\" aria-label=\"向量的数乘\"></svg><label>倍数 <input type=\"range\" min=\"-3\" max=\"3\" value=\"1\"></label><output></output><script>\nconst range=document.querySelector('input'),out=document.querySelector('output'),svg=document.querySelector('svg');\nfunction draw(){const n=+range.value;\nconst x=130+n*36,y=50-n*12;out.textContent=n+' × (3, 1) = ('+n*3+', '+n+')';svg.innerHTML='<line x1=\"0\" y1=\"50\" x2=\"260\" y2=\"50\"/><line x1=\"130\" y1=\"0\" x2=\"130\" y2=\"100\"/><path d=\"M130 50L166 38\" stroke=\"#13aa92\" stroke-width=\"7\"/><path d=\"M130 50L'+x+' '+y+'\" stroke=\"#245ddd\" stroke-width=\"4\"/><circle cx=\"'+x+'\" cy=\"'+y+'\" r=\"6\" fill=\"#245ddd\"/>';\n}\nwindow.workshopModule={init(props,state){range.value=state.factor;draw()},setProps(p){if(p.factor!=null)range.value=p.factor;draw()},getState(){return {factor:+range.value}},reset(){range.value=1;draw()}};\nrange.oninput=()=>{draw();workshopEmit('state-changed',workshopModule.getState())};draw();\n</script></body></html>"
+      },
+      "state": {
+        "initial": {
+          "factor": 1
+        },
+        "sharedKeys": [
+          "factor"
+        ]
+      },
+      "steps": [
+        {
+          "id": "change",
+          "instruction": "拖动滑块至 -2",
+          "hint": "先看原点两侧的端点，再比较距离。",
+          "expectation": "端点移到 (−6, −2)，方向反转。",
+          "check": {
+            "type": "state",
+            "key": "factor",
+            "value": -2
+          }
+        },
+        {
+          "id": "zero",
+          "instruction": "将滑块移到 0",
+          "hint": "注意各位或分量是否均归零。",
+          "expectation": "端点回到原点。",
+          "check": {
+            "type": "state",
+            "key": "factor",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vector-quiz",
+      "kind": "quiz",
+      "title": "乘以 −2 后，向量的方向如何变化？",
+      "origin": "builtin",
+      "props": {
+        "choices": [
+          "反向",
+          "同向",
+          "垂直"
+        ]
+      },
+      "steps": [
+        {
+          "id": "predict",
+          "instruction": "选择一个答案",
+          "hint": "先看原点两侧的端点，再比较距离。",
+          "expectation": "根据刚才的观察做出判断。",
+          "check": {
+            "type": "text",
+            "value": "反向"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3590 @@
+{
+  "version": "college-curriculum-2024-v1",
+  "source": {
+    "title": "2024版网络空间安全学院培养方案-最终版.docx",
+    "institution": "北京邮电大学网络空间安全学院",
+    "cohort": "2024级",
+    "sha256": "b72aa88e1bacd1f244f3912e83675f5b7c544bfd270e40c79b83209e070b97ee",
+    "locationMethod": "Word正文块索引与表内行号（从0计数，非页码）"
+  },
+  "majors": [
+    "信息安全",
+    "网络空间安全",
+    "密码科学与技术",
+    "网络空间安全（实验班）",
+    "网络空间安全（第二学士学位）"
+  ],
+  "courses": [
+    {
+      "name": "数学分析（上）",
+      "codes": [
+        "3412110051"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 83,
+          "row": 22,
+          "originalName": "数学分析（上）"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 180,
+          "row": 21,
+          "originalName": "数学分析（上）"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 265,
+          "row": 22,
+          "originalName": "数学分析（上）"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 367,
+          "row": 22,
+          "originalName": "数学分析（上）"
+        }
+      ],
+      "direction": "mathematics"
+    },
+    {
+      "name": "数学分析（下）",
+      "codes": [
+        "3412110063"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 83,
+          "row": 23,
+          "originalName": "数学分析（下）"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 180,
+          "row": 22,
+          "originalName": "数学分析（下）"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 265,
+          "row": 23,
+          "originalName": "数学分析（下）"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 367,
+          "row": 23,
+          "originalName": "数学分析（下）"
+        }
+      ],
+      "direction": "mathematics"
+    },
+    {
+      "name": "线性代数",
+      "codes": [
+        "3412110073"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 83,
+          "row": 24,
+          "originalName": "线性代数"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 180,
+          "row": 23,
+          "originalName": "线性代数"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 265,
+          "row": 24,
+          "originalName": "线性代数"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 367,
+          "row": 24,
+          "originalName": "线性代数"
+        }
+      ],
+      "direction": "mathematics"
+    },
+    {
+      "name": "概率论与数理统计",
+      "codes": [
+        "3412110101"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 83,
+          "row": 25,
+          "originalName": "概率论与数理统计"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 180,
+          "row": 24,
+          "originalName": "概率论与数理统计"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 265,
+          "row": 25,
+          "originalName": "概率论与数理统计"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 367,
+          "row": 25,
+          "originalName": "概率论与数理统计"
+        }
+      ],
+      "direction": "mathematics"
+    },
+    {
+      "name": "大学物理D",
+      "codes": [
+        "3412120034"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 83,
+          "row": 26,
+          "originalName": "大学物理D"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 180,
+          "row": 25,
+          "originalName": "大学物理D"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 265,
+          "row": 26,
+          "originalName": "大学物理D"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 367,
+          "row": 26,
+          "originalName": "大学物理D"
+        }
+      ],
+      "direction": "physics"
+    },
+    {
+      "name": "离散数学",
+      "codes": [
+        "3182111102"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 83,
+          "row": 27,
+          "originalName": "离散数学*#"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 180,
+          "row": 26,
+          "originalName": "离散数学*#"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 265,
+          "row": 27,
+          "originalName": "离散数学*#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 367,
+          "row": 27,
+          "originalName": "离散数学*#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "学科基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 4,
+          "originalName": "离散数学"
+        }
+      ],
+      "direction": "mathematics"
+    },
+    {
+      "name": "信息安全数学基础",
+      "codes": [
+        "3182121301"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 83,
+          "row": 28,
+          "originalName": "信息安全数学基础"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 180,
+          "row": 27,
+          "originalName": "信息安全数学基础#"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 265,
+          "row": 28,
+          "originalName": "信息安全数学基础#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "",
+          "tableBlock": 367,
+          "row": 28,
+          "originalName": "信息安全数学基础#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "学科基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 3,
+          "originalName": "信息安全数学基础"
+        }
+      ],
+      "direction": "mathematics"
+    },
+    {
+      "name": "复变函数",
+      "codes": [
+        "3412110140"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "数学选修课程模块",
+          "tableBlock": 83,
+          "row": 29,
+          "originalName": "复变函数"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "数学选修课程模块",
+          "tableBlock": 180,
+          "row": 28,
+          "originalName": "复变函数"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "数学选修课程模块",
+          "tableBlock": 265,
+          "row": 29,
+          "originalName": "复变函数"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "数学选修课程模块",
+          "tableBlock": 367,
+          "row": 29,
+          "originalName": "复变函数"
+        }
+      ],
+      "direction": "mathematics"
+    },
+    {
+      "name": "组合数学",
+      "codes": [
+        "3412110150"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "数学与自然科学基础",
+          "module": "数学选修课程模块",
+          "tableBlock": 83,
+          "row": 30,
+          "originalName": "组合数学"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "数学与自然科学基础",
+          "module": "数学选修课程模块",
+          "tableBlock": 180,
+          "row": 29,
+          "originalName": "组合数学"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "数学与自然科学基础",
+          "module": "数学选修课程模块",
+          "tableBlock": 265,
+          "row": 30,
+          "originalName": "组合数学"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "数学与自然科学基础",
+          "module": "数学选修课程模块",
+          "tableBlock": 367,
+          "row": 30,
+          "originalName": "组合数学"
+        }
+      ],
+      "direction": "mathematics"
+    },
+    {
+      "name": "信息通信概论A",
+      "codes": [
+        "3112103350"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 83,
+          "row": 48,
+          "originalName": "信息通信概论A"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 180,
+          "row": 47,
+          "originalName": "信息通信概论A"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 265,
+          "row": 48,
+          "originalName": "信息通信概论A"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 367,
+          "row": 48,
+          "originalName": "信息通信概论A"
+        }
+      ],
+      "direction": "communication"
+    },
+    {
+      "name": "计算导论与程序设计",
+      "codes": [
+        "3182100120"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 83,
+          "row": 49,
+          "originalName": "计算导论与程序设计"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 180,
+          "row": 48,
+          "originalName": "计算导论与程序设计"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 265,
+          "row": 49,
+          "originalName": "计算导论与程序设计"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 367,
+          "row": 49,
+          "originalName": "计算导论与程序设计"
+        }
+      ],
+      "direction": "programming"
+    },
+    {
+      "name": "人工智能引论A",
+      "codes": [
+        "3912103031"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 83,
+          "row": 50,
+          "originalName": "人工智能引论A"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 180,
+          "row": 49,
+          "originalName": "人工智能引论A"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 265,
+          "row": 50,
+          "originalName": "人工智能引论A"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 367,
+          "row": 50,
+          "originalName": "人工智能引论A"
+        }
+      ],
+      "direction": "ai"
+    },
+    {
+      "name": "设计思维",
+      "codes": [
+        "3162103034"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 83,
+          "row": 51,
+          "originalName": "设计思维"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 180,
+          "row": 50,
+          "originalName": "设计思维"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 265,
+          "row": 51,
+          "originalName": "设计思维"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 367,
+          "row": 51,
+          "originalName": "设计思维"
+        }
+      ],
+      "direction": "engineering"
+    },
+    {
+      "name": "领导力与可持续发展",
+      "codes": [
+        "3212114592"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 83,
+          "row": 52,
+          "originalName": "领导力与可持续发展"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 180,
+          "row": 51,
+          "originalName": "领导力与可持续发展"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 265,
+          "row": 52,
+          "originalName": "领导力与可持续发展"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "AI+ICT素质课",
+          "module": "",
+          "tableBlock": 367,
+          "row": 52,
+          "originalName": "领导力与可持续发展"
+        }
+      ],
+      "direction": "engineering"
+    },
+    {
+      "name": "安全法规与工程伦理",
+      "codes": [
+        "3182100261"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "素质拓展课",
+          "module": "",
+          "tableBlock": 83,
+          "row": 55,
+          "originalName": "安全法规与工程伦理"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "素质拓展课",
+          "module": "",
+          "tableBlock": 180,
+          "row": 54,
+          "originalName": "安全法规与工程伦理"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "素质拓展课",
+          "module": "",
+          "tableBlock": 265,
+          "row": 55,
+          "originalName": "安全法规与工程伦理"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "素质拓展课",
+          "module": "",
+          "tableBlock": 367,
+          "row": 55,
+          "originalName": "安全法规与工程伦理"
+        }
+      ],
+      "direction": "governance"
+    },
+    {
+      "name": "工程经济与项目管理",
+      "codes": [
+        "3182100271"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "素质拓展课",
+          "module": "",
+          "tableBlock": 83,
+          "row": 56,
+          "originalName": "工程经济与项目管理"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "素质拓展课",
+          "module": "",
+          "tableBlock": 180,
+          "row": 55,
+          "originalName": "工程经济与项目管理"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "素质拓展课",
+          "module": "",
+          "tableBlock": 265,
+          "row": 56,
+          "originalName": "工程经济与项目管理"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "素质拓展课",
+          "module": "",
+          "tableBlock": 367,
+          "row": 56,
+          "originalName": "工程经济与项目管理"
+        }
+      ],
+      "direction": "engineering"
+    },
+    {
+      "name": "网络空间安全导论",
+      "codes": [
+        "3182111060"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 2,
+          "originalName": "网络空间安全导论"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 2,
+          "originalName": "网络空间安全导论#"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 2,
+          "originalName": "网络空间安全导论"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 2,
+          "originalName": "网络空间安全导论#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "专业基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 6,
+          "originalName": "网络空间安全导论"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "数字逻辑与数字系统",
+      "codes": [
+        "3182100031"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 3,
+          "originalName": "数字逻辑与数字系统"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 3,
+          "originalName": "数字逻辑与数字系统"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 3,
+          "originalName": "数字逻辑与数字系统"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 3,
+          "originalName": "数字逻辑与数字系统"
+        }
+      ],
+      "direction": "computer-systems"
+    },
+    {
+      "name": "数据结构",
+      "codes": [
+        "3182100020"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 4,
+          "originalName": "数据结构#"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 4,
+          "originalName": "数据结构#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 4,
+          "originalName": "数据结构#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "学科基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 2,
+          "originalName": "数据结构"
+        }
+      ],
+      "direction": "algorithms"
+    },
+    {
+      "name": "计算机组成与系统结构",
+      "codes": [
+        "3182100090"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 5,
+          "originalName": "计算机组成与系统结构#"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 5,
+          "originalName": "计算机组成与系统结构#"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 5,
+          "originalName": "计算机组成与系统结构"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 5,
+          "originalName": "计算机组成与系统结构"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "学科基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 1,
+          "originalName": "计算机组成与系统结构"
+        }
+      ],
+      "direction": "computer-systems"
+    },
+    {
+      "name": "操作系统",
+      "codes": [
+        "3182100040"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 6,
+          "originalName": "操作系统#"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 6,
+          "originalName": "操作系统#"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 7,
+          "originalName": "操作系统#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 6,
+          "originalName": "操作系统"
+        }
+      ],
+      "direction": "computer-systems"
+    },
+    {
+      "name": "数据库技术与应用",
+      "codes": [
+        "3182100070"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 7,
+          "originalName": "数据库技术与应用"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 7,
+          "originalName": "数据库技术与应用"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 8,
+          "originalName": "数据库技术与应用"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 7,
+          "originalName": "数据库技术与应用"
+        }
+      ],
+      "direction": "databases"
+    },
+    {
+      "name": "计算机网络",
+      "codes": [
+        "3182100080"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 8,
+          "originalName": "计算机网络#"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 8,
+          "originalName": "计算机网络#"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 9,
+          "originalName": "计算机网络#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 8,
+          "originalName": "计算机网络#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "学科基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 5,
+          "originalName": "计算机网络"
+        }
+      ],
+      "direction": "computer-networks"
+    },
+    {
+      "name": "现代密码学",
+      "codes": [
+        "3182131080"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 9,
+          "originalName": "现代密码学#"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 9,
+          "originalName": "现代密码学"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 9,
+          "originalName": "现代密码学#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "专业基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 7,
+          "originalName": "现代密码学"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "算法设计与分析",
+      "codes": [
+        "3182100100"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 10,
+          "originalName": "算法设计与分析"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 10,
+          "originalName": "算法设计与分析"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 10,
+          "originalName": "算法设计与分析"
+        }
+      ],
+      "direction": "algorithms"
+    },
+    {
+      "name": "信息安全心理学",
+      "codes": [
+        "3182131150"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 12,
+          "originalName": "信息安全心理学"
+        }
+      ],
+      "direction": "governance"
+    },
+    {
+      "name": "数字内容安全",
+      "codes": [
+        "3182131092"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 13,
+          "originalName": "数字内容安全#"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "网络安全",
+      "codes": [
+        "3182131101",
+        "3182131102"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 14,
+          "originalName": "网络安全#"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 15,
+          "originalName": "网络安全#"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 268,
+          "row": 23,
+          "originalName": "网络安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 15,
+          "originalName": "网络安全#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "专业基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 8,
+          "originalName": "网络安全"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "信息系统安全",
+      "codes": [
+        "3182131111"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 15,
+          "originalName": "信息系统安全"
+        }
+      ],
+      "direction": "system"
+    },
+    {
+      "name": "软件工程技术基础",
+      "codes": [
+        "3182121150"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 86,
+          "row": 16,
+          "originalName": "软件工程技术基础"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 14,
+          "originalName": "软件工程技术基础"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 13,
+          "originalName": "软件工程技术基础"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 14,
+          "originalName": "软件工程技术基础"
+        }
+      ],
+      "direction": "engineering"
+    },
+    {
+      "name": "C++高级语言程序设计",
+      "codes": [
+        "3182100050"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 86,
+          "row": 17,
+          "originalName": "C++高级语言程序设计"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 183,
+          "row": 21,
+          "originalName": "C++高级语言程序设计"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 268,
+          "row": 19,
+          "originalName": "C++高级语言程序设计"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 371,
+          "row": 20,
+          "originalName": "C++高级语言程序设计"
+        }
+      ],
+      "direction": "programming"
+    },
+    {
+      "name": "JAVA高级语言程序设计",
+      "codes": [
+        "3182100060"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 86,
+          "row": 18,
+          "originalName": "JAVA高级语言程序设计"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 183,
+          "row": 22,
+          "originalName": "JAVA高级语言程序设计"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 268,
+          "row": 20,
+          "originalName": "JAVA高级语言程序设计"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 371,
+          "row": 21,
+          "originalName": "JAVA高级语言程序设计"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 12,
+          "originalName": "JAVA高级语言程序设计"
+        }
+      ],
+      "direction": "programming"
+    },
+    {
+      "name": "Python高级语言程序设计",
+      "codes": [
+        "3182100130"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 86,
+          "row": 19,
+          "originalName": "Python高级语言程序设计"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 183,
+          "row": 23,
+          "originalName": "Python高级语言程序设计"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 268,
+          "row": 21,
+          "originalName": "Python高级语言程序设计"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 371,
+          "row": 22,
+          "originalName": "Python高级语言程序设计"
+        }
+      ],
+      "direction": "programming"
+    },
+    {
+      "name": "编译原理与技术",
+      "codes": [
+        "3182100111"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 86,
+          "row": 20,
+          "originalName": "编译原理与技术"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 183,
+          "row": 24,
+          "originalName": "编译原理与技术"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 268,
+          "row": 22,
+          "originalName": "编译原理与技术"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "编程基础课程模块",
+          "tableBlock": 371,
+          "row": 23,
+          "originalName": "编译原理与技术"
+        }
+      ],
+      "direction": "programming"
+    },
+    {
+      "name": "安全通论",
+      "codes": [
+        "3182100140"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 86,
+          "row": 21,
+          "originalName": "安全通论"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "复杂网络",
+      "codes": [
+        "3182131120"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 86,
+          "row": 22,
+          "originalName": "复杂网络"
+        }
+      ],
+      "direction": "communication"
+    },
+    {
+      "name": "信息论与编码",
+      "codes": [
+        "3182131140"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 86,
+          "row": 23,
+          "originalName": "信息论与编码"
+        }
+      ],
+      "direction": "communication"
+    },
+    {
+      "name": "计算理论",
+      "codes": [
+        "3182100150"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 86,
+          "row": 24,
+          "originalName": "计算理论"
+        }
+      ],
+      "direction": "algorithms"
+    },
+    {
+      "name": "移动通信安全",
+      "codes": [
+        "3182100160"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 86,
+          "row": 25,
+          "originalName": "移动通信安全"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 268,
+          "row": 24,
+          "originalName": "移动通信安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 371,
+          "row": 16,
+          "originalName": "移动通信安全"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "云计算安全",
+      "codes": [
+        "3182111030"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 86,
+          "row": 26,
+          "originalName": "云计算安全"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 268,
+          "row": 25,
+          "originalName": "云计算安全"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "逆向工程技术",
+      "codes": [
+        "3182121111"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 86,
+          "row": 28,
+          "originalName": "逆向工程技术#"
+        }
+      ],
+      "direction": "application"
+    },
+    {
+      "name": "软件安全",
+      "codes": [
+        "3182121121"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 86,
+          "row": 29,
+          "originalName": "软件安全#"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 183,
+          "row": 30,
+          "originalName": "软件安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 371,
+          "row": 29,
+          "originalName": "软件安全"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 10,
+          "originalName": "软件安全"
+        }
+      ],
+      "direction": "application"
+    },
+    {
+      "name": "信息隐藏与数字水印",
+      "codes": [
+        "3182131200"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "语义和内容安全课程模块",
+          "tableBlock": 86,
+          "row": 30,
+          "originalName": "信息隐藏与数字水印"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "语义和内容安全课程模块",
+          "tableBlock": 268,
+          "row": 28,
+          "originalName": "信息隐藏与数字水印"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "大语言模型与安全",
+      "codes": [
+        "3182100211"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "语义和内容安全课程模块",
+          "tableBlock": 86,
+          "row": 31,
+          "originalName": "大语言模型与安全"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "语义和内容安全课程模块",
+          "tableBlock": 268,
+          "row": 29,
+          "originalName": "大语言模型与安全*"
+        }
+      ],
+      "direction": "ai"
+    },
+    {
+      "name": "多媒体取证",
+      "codes": [
+        "3182111410"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "语义和内容安全课程模块",
+          "tableBlock": 86,
+          "row": 32,
+          "originalName": "多媒体取证"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "语义和内容安全课程模块",
+          "tableBlock": 268,
+          "row": 30,
+          "originalName": "多媒体取证"
+        }
+      ],
+      "direction": "operations"
+    },
+    {
+      "name": "网络安全法",
+      "codes": [
+        "3182111090"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 86,
+          "row": 33,
+          "originalName": "网络安全法"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 183,
+          "row": 32,
+          "originalName": "网络安全法"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 268,
+          "row": 31,
+          "originalName": "网络安全法"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 371,
+          "row": 31,
+          "originalName": "网络安全法"
+        }
+      ],
+      "direction": "governance"
+    },
+    {
+      "name": "隐私计算",
+      "codes": [
+        "3182100200"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 86,
+          "row": 34,
+          "originalName": "隐私计算"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 183,
+          "row": 33,
+          "originalName": "隐私计算"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 371,
+          "row": 32,
+          "originalName": "隐私计算"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "大数据安全与隐私保护",
+      "codes": [
+        "3182111020"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 86,
+          "row": 35,
+          "originalName": "大数据安全与隐私保护"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 268,
+          "row": 32,
+          "originalName": "大数据安全与隐私保护"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "密码工程",
+      "codes": [
+        "3182121340"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 86,
+          "row": 36,
+          "originalName": "密码工程"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "信息系统灾备",
+      "codes": [
+        "3182131210"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 86,
+          "row": 37,
+          "originalName": "信息系统灾备"
+        }
+      ],
+      "direction": "operations"
+    },
+    {
+      "name": "信息安全工程概论",
+      "codes": [
+        "3182131330"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 86,
+          "row": 38,
+          "originalName": "信息安全工程概论"
+        }
+      ],
+      "direction": "governance"
+    },
+    {
+      "name": "金融安全基础",
+      "codes": [
+        "3182102411"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 86,
+          "row": 39,
+          "originalName": "金融安全基础"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 183,
+          "row": 41,
+          "originalName": "金融安全基础"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 268,
+          "row": 34,
+          "originalName": "金融安全基础"
+        }
+      ],
+      "direction": "governance"
+    },
+    {
+      "name": "信息安全管理",
+      "codes": [
+        "3182121250"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 86,
+          "row": 40,
+          "originalName": "信息安全管理"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 268,
+          "row": 36,
+          "originalName": "信息安全管理"
+        }
+      ],
+      "direction": "governance"
+    },
+    {
+      "name": "量子计算与后量子密码",
+      "codes": [
+        "3182131230"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 86,
+          "row": 41,
+          "originalName": "量子计算与后量子密码"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 371,
+          "row": 40,
+          "originalName": "量子计算与后量子密码"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "机器学习与安全",
+      "codes": [
+        "3182100220"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 86,
+          "row": 42,
+          "originalName": "机器学习与安全"
+        }
+      ],
+      "direction": "ai"
+    },
+    {
+      "name": "大模型隐私保护与内容安全",
+      "codes": [
+        "3182100021"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 86,
+          "row": 43,
+          "originalName": "大模型隐私保护与内容安全"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 268,
+          "row": 39,
+          "originalName": "大模型隐私保护与内容安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 371,
+          "row": 43,
+          "originalName": "大模型隐私保护与内容安全"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "车联网安全",
+      "codes": [
+        "3182100025"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 86,
+          "row": 44,
+          "originalName": "车联网安全"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "智能无人机安全自组织网络",
+      "codes": [
+        "3182100022"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 86,
+          "row": 45,
+          "originalName": "智能无人机安全自组织网络&"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 183,
+          "row": 45,
+          "originalName": "智能无人机安全自组织网络&"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 268,
+          "row": 40,
+          "originalName": "智能无人机安全自组织网络&"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 371,
+          "row": 44,
+          "originalName": "智能无人机安全自组织网络&"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "数据安全工程创新实践",
+      "codes": [
+        "3182100023"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 86,
+          "row": 46,
+          "originalName": "数据安全工程创新实践&"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 183,
+          "row": 46,
+          "originalName": "数据安全工程创新实践&"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 268,
+          "row": 41,
+          "originalName": "数据安全工程创新实践&"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 371,
+          "row": 45,
+          "originalName": "数据安全工程创新实践&"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "基于OpenHarmony的高安全终端设计",
+      "codes": [
+        "3182100024"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 86,
+          "row": 47,
+          "originalName": "基于OpenHarmony的高安全终端设计&"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 183,
+          "row": 47,
+          "originalName": "基于OpenHarmony的高安全终端设计&"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 268,
+          "row": 42,
+          "originalName": "基于OpenHarmony的高安全终端设计&"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "院级挑战课程模块",
+          "tableBlock": 371,
+          "row": 46,
+          "originalName": "基于OpenHarmony的高安全终端设计&"
+        }
+      ],
+      "direction": "system"
+    },
+    {
+      "name": "量子密码学最新进展",
+      "codes": [
+        "3182100026"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 86,
+          "row": 48,
+          "originalName": "量子密码学最新进展⌃"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 183,
+          "row": 48,
+          "originalName": "量子密码学最新进展⌃"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 371,
+          "row": 47,
+          "originalName": "量子密码学最新进展⌃"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "混沌密码学新探索",
+      "codes": [
+        "3182100027"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 86,
+          "row": 49,
+          "originalName": "混沌密码学新探索⌃"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 183,
+          "row": 49,
+          "originalName": "混沌密码学新探索⌃"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 268,
+          "row": 43,
+          "originalName": "混沌密码学新探索⌃"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 371,
+          "row": 48,
+          "originalName": "混沌密码学新探索⌃"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "人工智能安全新趋势",
+      "codes": [
+        "3182100028"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 86,
+          "row": 50,
+          "originalName": "人工智能安全新趋势⌃"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 183,
+          "row": 50,
+          "originalName": "人工智能安全新趋势⌃"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 268,
+          "row": 44,
+          "originalName": "人工智能安全新趋势⌃"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 371,
+          "row": 49,
+          "originalName": "人工智能安全新趋势⌃"
+        }
+      ],
+      "direction": "ai"
+    },
+    {
+      "name": "数据安全流转利用",
+      "codes": [
+        "3182100029"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 86,
+          "row": 51,
+          "originalName": "数据安全流转利用⌃"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 183,
+          "row": 51,
+          "originalName": "数据安全流转利用⌃"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 268,
+          "row": 45,
+          "originalName": "数据安全流转利用⌃"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "微课模块",
+          "tableBlock": 371,
+          "row": 50,
+          "originalName": "数据安全流转利用⌃"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "物理实验",
+      "codes": [
+        "3412130031"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 93,
+          "row": 10,
+          "originalName": "物理实验"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 190,
+          "row": 10,
+          "originalName": "物理实验"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 274,
+          "row": 10,
+          "originalName": "物理实验"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 378,
+          "row": 10,
+          "originalName": "物理实验"
+        }
+      ],
+      "direction": "physics"
+    },
+    {
+      "name": "网络空间安全导论实践",
+      "codes": [
+        "3182102251"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 93,
+          "row": 11,
+          "originalName": "网络空间安全导论实践"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 190,
+          "row": 11,
+          "originalName": "网络空间安全导论实践"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 274,
+          "row": 11,
+          "originalName": "网络空间安全导论实践"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 378,
+          "row": 11,
+          "originalName": "网络空间安全导论实践"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "信息安全综合实验",
+      "codes": [
+        "3182102221"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 93,
+          "row": 12,
+          "originalName": "信息安全综合实验"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "人工智能与密码实践",
+      "codes": [
+        "3182121410"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 93,
+          "row": 13,
+          "originalName": "人工智能与密码实践"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 274,
+          "row": 12,
+          "originalName": "人工智能与密码实践"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "信息安全工程实践",
+      "codes": [
+        "3182102281"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 93,
+          "row": 14,
+          "originalName": "信息安全工程实践"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "专业实习",
+      "codes": [
+        "3182102130"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 93,
+          "row": 15,
+          "originalName": "专业实习"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 190,
+          "row": 16,
+          "originalName": "专业实习"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 274,
+          "row": 14,
+          "originalName": "专业实习"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 378,
+          "row": 18,
+          "originalName": "专业实习"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "毕业设计（论文）",
+      "codes": [
+        "3182102009"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 93,
+          "row": 16,
+          "originalName": "毕业设计（论文）"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 190,
+          "row": 17,
+          "originalName": "毕业设计（论文）"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 274,
+          "row": 15,
+          "originalName": "毕业设计（论文）"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "",
+          "tableBlock": 378,
+          "row": 19,
+          "originalName": "毕业设计（论文）"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "毕业设计",
+          "module": "",
+          "tableBlock": 440,
+          "row": 13,
+          "originalName": "毕业设计（论文）"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "网络空间安全认知实践",
+      "codes": [
+        "3182102121"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 93,
+          "row": 18,
+          "originalName": "网络空间安全认知实践"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 190,
+          "row": 19,
+          "originalName": "网络空间安全认知实践"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 274,
+          "row": 17,
+          "originalName": "网络空间安全认知实践"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 378,
+          "row": 21,
+          "originalName": "网络空间安全认知实践"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "大型程序设计实践",
+      "codes": [
+        "3182102132"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 93,
+          "row": 19,
+          "originalName": "大型程序设计实践"
+        },
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 190,
+          "row": 20,
+          "originalName": "大型程序设计实践"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 378,
+          "row": 22,
+          "originalName": "大型程序设计实践"
+        }
+      ],
+      "direction": "programming"
+    },
+    {
+      "name": "信息安全课程设计",
+      "codes": [
+        "3182102160"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 93,
+          "row": 20,
+          "originalName": "信息安全课程设计"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "信息安全编程技术与实例开发",
+      "codes": [
+        "3182102231"
+      ],
+      "placements": [
+        {
+          "major": "信息安全",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 93,
+          "row": 21,
+          "originalName": "信息安全编程技术与实例开发"
+        }
+      ],
+      "direction": "application"
+    },
+    {
+      "name": "社会工程学",
+      "codes": [
+        "3182101053"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 12,
+          "originalName": "社会工程学"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 12,
+          "originalName": "社会工程学"
+        }
+      ],
+      "direction": "governance"
+    },
+    {
+      "name": "网络空间安全治理",
+      "codes": [
+        "3182111040"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 13,
+          "originalName": "网络空间安全治理#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 371,
+          "row": 13,
+          "originalName": "网络空间安全治理#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "专业基础课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 9,
+          "originalName": "网络空间安全治理"
+        }
+      ],
+      "direction": "governance"
+    },
+    {
+      "name": "大数据安全",
+      "codes": [
+        "3182111051"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 183,
+          "row": 16,
+          "originalName": "大数据安全#"
+        },
+        {
+          "major": "网络空间安全（第二学士学位）",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 440,
+          "row": 11,
+          "originalName": "大数据安全"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "安全可计算理论",
+      "codes": [
+        "3182111081"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 183,
+          "row": 17,
+          "originalName": "安全可计算理论"
+        }
+      ],
+      "direction": "algorithms"
+    },
+    {
+      "name": "移动通信网络",
+      "codes": [
+        "3182100180"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 183,
+          "row": 18,
+          "originalName": "移动通信网络"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 371,
+          "row": 17,
+          "originalName": "移动通信网络"
+        }
+      ],
+      "direction": "communication"
+    },
+    {
+      "name": "物联网安全",
+      "codes": [
+        "3182131240"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 183,
+          "row": 19,
+          "originalName": "物联网安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 371,
+          "row": 18,
+          "originalName": "物联网安全"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "移动终端安全",
+      "codes": [
+        "3182121360"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 183,
+          "row": 20,
+          "originalName": "移动终端安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "泛在网络安全课程模块",
+          "tableBlock": 371,
+          "row": 19,
+          "originalName": "移动终端安全"
+        }
+      ],
+      "direction": "system"
+    },
+    {
+      "name": "Web开发技术基础",
+      "codes": [
+        "3182111070"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 183,
+          "row": 25,
+          "originalName": "Web开发技术基础"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 371,
+          "row": 24,
+          "originalName": "Web开发技术基础"
+        }
+      ],
+      "direction": "programming"
+    },
+    {
+      "name": "安全协议分析",
+      "codes": [
+        "3182100240"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 183,
+          "row": 26,
+          "originalName": "安全协议分析"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 371,
+          "row": 25,
+          "originalName": "安全协议分析"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "操作系统内核",
+      "codes": [
+        "3182111010"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 183,
+          "row": 27,
+          "originalName": "操作系统内核"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业基础",
+          "module": "安全基础课程模块",
+          "tableBlock": 371,
+          "row": 26,
+          "originalName": "操作系统内核"
+        }
+      ],
+      "direction": "computer-systems"
+    },
+    {
+      "name": "汇编语言与逆向工程",
+      "codes": [
+        "3182121110"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 183,
+          "row": 29,
+          "originalName": "汇编语言与逆向工程#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 371,
+          "row": 28,
+          "originalName": "汇编语言与逆向工程#"
+        }
+      ],
+      "direction": "application"
+    },
+    {
+      "name": "无线通信安全",
+      "codes": [
+        "3182121321"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 183,
+          "row": 31,
+          "originalName": "无线通信安全#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 371,
+          "row": 30,
+          "originalName": "无线通信安全#"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "隐私增强技术",
+      "codes": [
+        "3182121310"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 183,
+          "row": 34,
+          "originalName": "隐私增强技术"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 268,
+          "row": 33,
+          "originalName": "隐私增强技术"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "隐私保护等安全法规课程模块",
+          "tableBlock": 371,
+          "row": 33,
+          "originalName": "隐私增强技术"
+        }
+      ],
+      "direction": "data"
+    },
+    {
+      "name": "可信计算理论与技术",
+      "codes": [
+        "3182111080"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 183,
+          "row": 35,
+          "originalName": "可信计算理论与技术"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 371,
+          "row": 34,
+          "originalName": "可信计算理论与技术"
+        }
+      ],
+      "direction": "system"
+    },
+    {
+      "name": "嵌入式系统及安全",
+      "codes": [
+        "3182121210"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 183,
+          "row": 36,
+          "originalName": "嵌入式系统及安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 371,
+          "row": 35,
+          "originalName": "嵌入式系统及安全"
+        }
+      ],
+      "direction": "system"
+    },
+    {
+      "name": "密码工程技术",
+      "codes": [
+        "3182121221",
+        "3182121220"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 183,
+          "row": 37,
+          "originalName": "密码工程技术"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "",
+          "tableBlock": 268,
+          "row": 27,
+          "originalName": "密码工程技术#"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 371,
+          "row": 36,
+          "originalName": "密码工程技术"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "网络流量监控",
+      "codes": [
+        "3182131350"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 183,
+          "row": 38,
+          "originalName": "网络流量监控"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "安全工程课程模块",
+          "tableBlock": 371,
+          "row": 37,
+          "originalName": "网络流量监控"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "工业互联网安全",
+      "codes": [
+        "3182100230"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 183,
+          "row": 39,
+          "originalName": "工业互联网安全"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 268,
+          "row": 35,
+          "originalName": "工业互联网安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 371,
+          "row": 38,
+          "originalName": "工业互联网安全"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "社交网络分析",
+      "codes": [
+        "3182100541"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 183,
+          "row": 40,
+          "originalName": "社交网络分析"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "学科交叉课程模块",
+          "tableBlock": 371,
+          "row": 39,
+          "originalName": "社交网络分析"
+        }
+      ],
+      "direction": "communication"
+    },
+    {
+      "name": "深度学习与安全",
+      "codes": [
+        "3182100250"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 183,
+          "row": 42,
+          "originalName": "深度学习与安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 371,
+          "row": 41,
+          "originalName": "深度学习与安全"
+        }
+      ],
+      "direction": "ai"
+    },
+    {
+      "name": "机器智能与信息对抗",
+      "codes": [
+        "3182102420"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 183,
+          "row": 43,
+          "originalName": "机器智能与信息对抗"
+        }
+      ],
+      "direction": "ai"
+    },
+    {
+      "name": "高级智能安全",
+      "codes": [
+        "3182111400"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 183,
+          "row": 44,
+          "originalName": "高级智能安全"
+        },
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 268,
+          "row": 38,
+          "originalName": "高级智能安全"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 371,
+          "row": 42,
+          "originalName": "高级智能安全"
+        }
+      ],
+      "direction": "ai"
+    },
+    {
+      "name": "网络安全分析实践",
+      "codes": [
+        "3182192250"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 190,
+          "row": 12,
+          "originalName": "网络安全分析实践"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 378,
+          "row": 12,
+          "originalName": "网络安全分析实践"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "漏洞分析技术实验",
+      "codes": [
+        "3182102290"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 190,
+          "row": 13,
+          "originalName": "漏洞分析技术实验"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 378,
+          "row": 13,
+          "originalName": "漏洞分析技术实验"
+        }
+      ],
+      "direction": "application"
+    },
+    {
+      "name": "网络空间安全综合实验",
+      "codes": [
+        "3182102211"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 190,
+          "row": 14,
+          "originalName": "网络空间安全综合实验"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 378,
+          "row": 14,
+          "originalName": "网络空间安全综合实验"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "网络空间安全工程实践",
+      "codes": [
+        "3182102232"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 190,
+          "row": 15,
+          "originalName": "网络空间安全工程实践"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "网络空间安全课程设计",
+      "codes": [
+        "3182102201"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 190,
+          "row": 22,
+          "originalName": "网络空间安全课程设计"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 378,
+          "row": 23,
+          "originalName": "网络空间安全课程设计"
+        }
+      ],
+      "direction": "foundations"
+    },
+    {
+      "name": "网络空间安全编程技术与实例开发",
+      "codes": [
+        "3182102222"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 190,
+          "row": 23,
+          "originalName": "网络空间安全编程技术与实例开发"
+        },
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 378,
+          "row": 24,
+          "originalName": "网络空间安全编程技术与实例开发"
+        }
+      ],
+      "direction": "application"
+    },
+    {
+      "name": "数据结构与算法",
+      "codes": [
+        "3182121122"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 4,
+          "originalName": "数据结构与算法#"
+        }
+      ],
+      "direction": "algorithms"
+    },
+    {
+      "name": "对称密码学",
+      "codes": [
+        "3182121140"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 6,
+          "originalName": "对称密码学#"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "公钥密码学",
+      "codes": [
+        "3182121160"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "学科基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 10,
+          "originalName": "公钥密码学#"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "信息论",
+      "codes": [
+        "3182121170"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 12,
+          "originalName": "信息论"
+        }
+      ],
+      "direction": "communication"
+    },
+    {
+      "name": "密码分析学",
+      "codes": [
+        "3182121180"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 14,
+          "originalName": "密码分析学*"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "密码协议",
+      "codes": [
+        "3182121190"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 15,
+          "originalName": "密码协议#"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "量子计算",
+      "codes": [
+        "3182121230"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 16,
+          "originalName": "量子计算"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "密码应用",
+      "codes": [
+        "3182121200"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 17,
+          "originalName": "密码应用#"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "量子密码学",
+      "codes": [
+        "3182121240"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "专业基础",
+          "module": "",
+          "tableBlock": 268,
+          "row": 18,
+          "originalName": "量子密码学"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "后量子密码",
+      "codes": [
+        "3182121330"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "专业课",
+          "module": "前沿/未来技术课程模块",
+          "tableBlock": 268,
+          "row": 37,
+          "originalName": "后量子密码"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "可信分布式计算实践",
+      "codes": [
+        "3182121420"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "实践教学选修课程模块",
+          "tableBlock": 274,
+          "row": 13,
+          "originalName": "可信分布式计算实践"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "FPGA密码算法实践I",
+      "codes": [
+        "3182121370"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 274,
+          "row": 18,
+          "originalName": "FPGA密码算法实践I"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "FPGA密码算法实践II",
+      "codes": [
+        "3182121380"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 274,
+          "row": 19,
+          "originalName": "FPGA密码算法实践II"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "通信密码实践I",
+      "codes": [
+        "3182121390"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 274,
+          "row": 20,
+          "originalName": "通信密码实践I"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "通信密码实践II",
+      "codes": [
+        "3182121400"
+      ],
+      "placements": [
+        {
+          "major": "密码科学与技术",
+          "category": "实践教学",
+          "module": "综合类项目式实践课程",
+          "tableBlock": 274,
+          "row": 21,
+          "originalName": "通信密码实践II"
+        }
+      ],
+      "direction": "cryptography"
+    },
+    {
+      "name": "网络渗透测试实践",
+      "codes": [
+        "3182102240"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "高级实践教学选修课程模块",
+          "tableBlock": 378,
+          "row": 15,
+          "originalName": "网络渗透测试实践"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "网络安全综合实践",
+      "codes": [
+        "3182102381"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "高级实践教学选修课程模块",
+          "tableBlock": 378,
+          "row": 16,
+          "originalName": "网络安全综合实践"
+        }
+      ],
+      "direction": "network"
+    },
+    {
+      "name": "网络安全创新实践",
+      "codes": [
+        "3182102300"
+      ],
+      "placements": [
+        {
+          "major": "网络空间安全（实验班）",
+          "category": "实践教学",
+          "module": "高级实践教学选修课程模块",
+          "tableBlock": 378,
+          "row": 17,
+          "originalName": "网络安全创新实践"
+        }
+      ],
+      "direction": "network"
+    }
+  ]
+}

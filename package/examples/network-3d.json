@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "network-zones-3d",
+  "title": "网络分区与防火墙策略的三维实验",
+  "audience": "网络空间安全专业本科生",
+  "prerequisites": "了解IP地址、TCP端口和基本网络分区概念。",
+  "durationMinutes": 35,
+  "objectives": ["在三维拓扑中区分公网、DMZ和内网设备", "用来源、目标、协议和端口解释放行与拦截", "修改一条规则并验证最小权限范围"],
+  "slides": [
+    {
+      "id": "question", "title": "同一台数据库，谁可以访问？", "kind": "intro", "minutes": 4,
+      "bullets": ["从公网服务与内部数据的不同需求出发", "先预测四类来源请求的结果", "关注路径中的检查点和最终策略结论"],
+      "notes": "请学生预测公网到Web、公网到数据库、Web到数据库和办公终端到数据库的结果。本课用确定性的无状态访问控制模型，不模拟完整防火墙实现。"
+    },
+    {
+      "id": "zones", "title": "旋转拓扑，识别三个网络分区", "kind": "demo", "minutes": 7, "demoId": "network-3d",
+      "bullets": ["拖动旋转、滚轮缩放，观察分区底座和连线", "点击设备查看地址、角色和服务端口", "用设备选择框完成同样的检查操作"],
+      "notes": "打开三维实验。公网客户端、边界防火墙、DMZ Web、内网防火墙、数据库和办公终端共六个节点。三维位置表达教学布局，实际分区由网络与策略决定，空间距离本身不决定权限。"
+    },
+    {
+      "id": "public", "title": "让一条公网请求经过边界", "kind": "demo", "minutes": 7, "demoId": "network-3d",
+      "bullets": ["选择公网访问Web，逐步检查TCP443的放行过程", "改为公网直连数据库，观察在边界被拦截", "解释连通路径与访问权限的区别"],
+      "notes": "默认边界只允许本实验的公网来源访问DMZ Web的TCP443。公网直连数据库TCP5432会在边界拒绝。报文到达某节点只表示当前离散事件，不意味着已绕过后续策略。"
+    },
+    {
+      "id": "policy", "title": "只放行需要的来源和端口", "kind": "demo", "minutes": 10, "demoId": "network-3d",
+      "bullets": ["选择Web访问数据库，先观察默认拒绝", "启用Web到数据库的TCP5432规则，再次回放", "保持规则启用，测试办公终端访问数据库"],
+      "notes": "规则改变后实验回到起点，清除上一结论。允许规则只匹配DMZ Web来源到数据库TCP5432；办公终端仍被拒绝。让学生解释为什么不能用一条过宽的内网放行代替这条规则。"
+    },
+    {
+      "id": "quiz", "title": "用四个匹配条件说明结论", "kind": "quiz", "minutes": 5,
+      "bullets": ["设备在同一个分区，就一定可以互访吗？", "为什么允许Web到数据库后，办公终端仍无法访问？", "三维图中的空间位置能代替访问控制规则吗？"],
+      "notes": "参考答案：可达性与授权需要分别判断；规则的来源不匹配办公终端，因此继续默认拒绝；空间位置是表达方式，真实权限由路由、过滤和服务侧控制等共同决定。"
+    },
+    {
+      "id": "summary", "title": "把请求、路径和策略对应起来", "kind": "summary", "minutes": 2,
+      "bullets": ["查看请求的来源、目标、协议和端口", "逐个检查路径上的策略", "验证放行规则的必要范围与反例"],
+      "notes": "总结最小权限原则。演示可切二维视图，在无WebGL设备上继续使用相同策略模型。"
+    }
+  ],
+  "demos": [{
+    "id": "network-3d",
+    "type": "html",
+    "title": "三维网络分区实验台",
+    "htmlFile": "demos/network-3d/index.html",
+    "resources": [
+      { "path": "style.css", "file": "demos/network-3d/style.css" },
+      { "path": "model.js", "file": "demos/network-3d/model.js" },
+      { "path": "app.js", "file": "demos/network-3d/app.js" },
+      { "path": "vendor/teaching-3d.js", "file": "demos/network-3d/vendor/teaching-3d.js" },
+      { "path": "vendor/THREE-LICENSE.txt", "file": "demos/network-3d/vendor/THREE-LICENSE.txt" }
+    ],
+    "steps": ["拖动旋转、滚轮缩放，点选设备查看角色与端口。", "选择公网访问Web，逐步回放；再比较公网直连数据库。", "选择Web访问数据库，修改允许规则后重新验证。", "选择办公终端访问数据库，检查反例。", "暂停或复位实验；需要时切换二维视图。"],
+    "expectedResult": "公网到Web的TCP443放行；公网直连数据库被边界拦截；Web到数据库TCP5432由规则开关决定；办公终端始终不匹配该允许规则。",
+    "explanation": "真实WebGL场景表达网络分区和连接关系，报文事件由相同的策略模型驱动。无WebGL时使用二维Canvas表达同一模型。该实验使用简化的确定性访问控制，拓扑空间位置不等同真实安全边界。"
+  }]
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "offline": true,
+  "tests": [{
+    "name": "CSS3D封装长度与最小帧填充",
+    "demoId": "layers",
+    "steps": [
+      { "action": "expectStyle", "target": { "selector": "#layer-0" }, "property": "transform", "contains": "matrix3d" },
+      { "action": "expectText", "target": { "selector": "#ethernet-bytes" }, "equals": "158 B" },
+      { "action": "fill", "target": { "selector": "#payload" }, "value": "0" },
+      { "action": "expectText", "target": { "selector": "#ethernet-bytes" }, "equals": "64 B" },
+      { "action": "expectText", "target": { "selector": "#padding" }, "contains": "6 B" },
+      { "action": "fill", "target": { "selector": "#payload" }, "value": "1460" },
+      { "action": "expectText", "target": { "selector": "#ethernet-bytes" }, "equals": "1518 B" },
+      { "action": "click", "target": { "role": "button", "name": "封装一步 ↓" } },
+      { "action": "expectText", "target": { "selector": "#status" }, "contains": "TCP 段" },
+      { "action": "click", "target": { "role": "button", "name": "复位" } },
+      { "action": "expectValue", "target": { "selector": "#payload" }, "equals": "100" },
+      { "action": "expectText", "target": { "selector": "#status" }, "contains": "应用负载" }
+    ]
+  }]
+}
