@@ -1,5 +1,11 @@
 # 知识点工坊 · Knowledge Workshop
 
+[打开网页版](https://sunny1ce.github.io/knowledge-workshop-for-dsh/web/) · [下载离线版](https://sunny1ce.github.io/knowledge-workshop-for-dsh/workshop-offline-1.0.0.zip) · [多版本入口](https://sunny1ce.github.io/knowledge-workshop-for-dsh/)
+
+网页版与单文件离线版支持编辑、试讲、JSON 备份与教师版/学生版 PPTX 导出。两版均在浏览器本地保存，换设备请使用 JSON 备份。AI 备课采用手动复制指令、粘贴结果的方式，不在网页中存储模型密钥。
+
+## DSH 插件
+
 面向高校计算机课程的 DeepSeek Harness（DSH）第三方插件。把备课对话整理为可编辑课件，逐页调整要点和教师讲稿，试讲并导出 PowerPoint。内含一节 15 分钟的「数据包要走多久？」示例课。
 
 [Windows 试用包](https://raw.githubusercontent.com/sunny1ce/knowledge-workshop-for-dsh/main/windows.zip) · [TGZ 插件包](https://raw.githubusercontent.com/sunny1ce/knowledge-workshop-for-dsh/main/knowledge-workshop-dsh-1.0.0-rc.2.tgz) · [使用指南](guide.md) · [校验值](SHA256SUMS.txt)
